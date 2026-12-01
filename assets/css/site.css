@@ -435,6 +435,36 @@ a:hover, a:focus { color: #00449e; text-decoration: underline; text-decoration-c
 /* Same blue hover as the publication and project buttons. */
 .reading-item .pub-misc a:hover, .reading-item .pub-misc a:focus { background: #2b6cc4; color: #ffffff; }
 
+/* ── Paper note pages (writing/notes/<slug>/) ── */
+.note-head .pub-misc { margin-top: 0.6rem; }
+.note-head .pub-misc a { background: rgba(0, 0, 0, 0.04); }
+.note-head .pub-misc a:hover, .note-head .pub-misc a:focus { background: #2b6cc4; color: #ffffff; }
+.note-title { margin: 0.2rem 0 0.4rem; font-size: 2rem; font-weight: 600; line-height: 1.25; color: #111111; }
+.note-head .cover-authors { padding-bottom: 0.1rem; font-size: 0.9rem; }
+.note-head .cover-venue { padding: 0; font-size: 0.85rem; }
+.note { margin-top: 2rem; font-size: 1.15em; line-height: 1.65; }
+.note-label {
+	margin: 0 0 0.35rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #2b6cc4;
+}
+.note-tldr {
+	padding: 1rem 1.25rem;
+	border-radius: 1rem;
+	background: rgba(0, 0, 0, 0.03);
+	color: #313131;
+}
+.note-section { margin-top: 2rem; }
+.note-section p + p { margin-top: 0.8rem; }
+.note-points { padding-left: 1.2rem; list-style: disc; }
+.note-points li + li { margin-top: 0.4rem; }
+.note-back { margin-top: 2.5rem; font-size: 1rem; }
+.note-back a { color: #414141; }
+.note-back a:hover { color: #2b6cc4; text-decoration: none; }
+
 /* ── Know Me: subsections listed inside one panel ── */
 .know-panel {
 	margin-top: 0.25rem;
