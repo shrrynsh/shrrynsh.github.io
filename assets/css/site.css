@@ -71,8 +71,9 @@ a:hover, a:focus { color: #00449e; text-decoration: underline; text-decoration-c
 	padding: 0.5rem 0;
 	border-bottom: 1px solid #dddddd;
 }
+/* Name lines up with the text column; pills end at the card grid's right edge. */
 .masthead-inner {
-	grid-column: text;
+	grid-column: text-start / page-end;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -182,9 +183,10 @@ a:hover, a:focus { color: #00449e; text-decoration: underline; text-decoration-c
 .social-link--linkedin { color: #0077b5; }
 .social-link--orcid { color: #a6ce39; }
 
+/* Six pills as an even 3 × 2 grid. */
 #quick-links {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin-bottom: 1.5rem;
 }
 #quick-links a {
@@ -703,6 +705,7 @@ footer.page {
 /* ── Responsive ── */
 @media (max-width: 1100px) {
 	.page > .l-text, .page > .l-middle, .feature.l-page > * { grid-column: page; }
+	.masthead-inner { grid-column: page; }
 	.feature.l-page > .feature-head { grid-column: page; }
 	.cv-date {
 		position: static;
@@ -720,7 +723,7 @@ footer.page {
 	#intro-title-text { margin-right: 1rem; }
 	#intro-title { font-size: 2rem; }
 	#intro-subtitle { font-size: 1.35rem; }
-	#quick-links { display: flex; flex-wrap: wrap; }
+	#quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	#quick-links a { padding: 0.5rem 1.15rem; }
 	.cover-wrapper, .project-grid { grid-template-columns: minmax(0, 1fr); }
 	.cover { height: auto; }
