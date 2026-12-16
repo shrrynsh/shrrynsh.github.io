@@ -1,8 +1,8 @@
 /* shrrynsh.github.io
 
    A compact academic layout. Everything sits in one content column whose
-   left edge is shared by every section. The portrait sits beside the name,
-   publications are rows (thumbnail left, text right), and links are plain
+   left edge is shared by every section. Every page has the same top bar;
+   the homepage opens with the name in large type, publications are rows (thumbnail left, text right), and links are plain
    blue text. All sizes come from the type scale and greys in :root.
    No boxes, no badges, no decorative motion: hover only changes colour.
 
@@ -43,8 +43,7 @@
 	--s4: 2rem;
 	--section: clamp(2rem, 1.25rem + 1.6vw, 2.75rem); /* between sections */
 	--measure: 42rem;  /* longest comfortable line */
-	/* Width of the portrait and of the publication thumbnails: they share a column edge. */
-	--media: 10.8rem;
+	--media: 12.2rem;  /* publication thumbnail column */
 }
 
 /* ── Base ── */
@@ -103,9 +102,9 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 	justify-content: space-between;
 	gap: var(--s1) var(--s3);
 }
-#masthead h1 { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
-#masthead h1 > a { color: var(--ink); }
-#masthead h1 > a:hover { color: var(--ink); text-decoration: none; }
+#masthead h1, .masthead-name { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+#masthead h1 > a, .masthead-name > a { color: var(--ink); }
+#masthead h1 > a:hover, .masthead-name > a:hover { color: var(--ink); text-decoration: none; }
 #masthead nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font-size: var(--fs-md); }
 #masthead nav > a { color: var(--subtle); white-space: nowrap; }
 #masthead nav > a .fa-icon { display: none; }
@@ -121,70 +120,28 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 .inner-page { margin-top: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
 
 /* ── Introduction ──
-   The photo takes the same --media column as the publication thumbnails below,
-   so photo and thumbnails share one vertical edge, and the name, links and
-   paper titles share another. The text column is exactly as tall as the
-   photo: the name starts at its top edge, the baseline of the section links
-   sits on its bottom edge, and any spare height is shared equally between the
-   gap above the contact links and the gap above the section links. The bio
-   then runs the full width. */
+   Text only: the name, one line on what I do, and the contact links, stacked
+   on the shared left edge. The section links live in the top bar, as on every
+   other page. The bio follows at reading size. */
 #intro {
-	display: grid;
-	grid-template-columns: var(--media) minmax(0, 1fr);
-	grid-template-areas:
-		"photo head"
-		"bio   bio";
-	column-gap: var(--s3);
-	margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+	margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
 	font-size: var(--fs-prose);
 }
-#intro-title-wrapper { display: contents; }
-#intro-title-text { grid-area: head; display: flex; flex-direction: column; }
-#intro-image {
-	grid-area: photo;
-	align-self: start;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 336 / 360;
-	object-fit: cover;
-	border: 1px solid var(--rule);
-	background: #ffffff;
-}
-.intro-text { grid-area: bio; line-height: var(--lh-prose); max-width: 44rem; margin-top: var(--s4); }
-
 #intro-title {
-	font-size: clamp(2.05rem, 1.3rem + 2.1vw, 2.9rem);
+	font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3rem);
 	font-weight: 600;
 	letter-spacing: -0.03em;
-	line-height: 1;
-	margin-top: -0.12em;
+	line-height: 1.05;
 	color: var(--ink);
 }
-#intro-subtitle { margin-top: 0.65rem; font-size: var(--fs-sub); line-height: 1.4; color: var(--muted); }
-
+#intro-subtitle { margin-top: 0.6rem; font-size: var(--fs-sub); line-height: 1.4; color: var(--muted); }
 
 /* Contact: one row of text links separated by slashes, as on most academic pages. */
 .socials { display: flex; flex-wrap: wrap; row-gap: 0.2rem; font-size: var(--fs-base); }
-#intro .socials { margin-top: auto; padding-top: 0.9rem; margin-bottom: 1.2rem; }
+#intro .socials { margin-top: 1rem; }
 .socials li:not(:last-child)::after { content: "/"; margin: 0 0.55rem; color: var(--sep); }
 
-/* The six sections: a quieter row in ink, blue on hover. */
-#quick-links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.3rem 1.3rem;
-	margin-top: auto;
-	padding-top: 1.3rem;
-	border-top: 1px solid var(--rule);
-	font-size: var(--fs-base);
-	font-weight: 500;
-	line-height: 1.3;
-	margin-bottom: -0.275em;
-}
-#quick-links a { color: var(--title); }
-#quick-links a:hover, #quick-links a:focus { color: var(--accent); text-decoration: none; }
-#quick-links a .fa-icon { display: none; }
-
+.intro-text { max-width: 44rem; margin-top: 2.25rem; line-height: var(--lh-prose); }
 .intro-text p + p { margin-top: 0.9rem; }
 .intro-text b { color: var(--title); font-weight: 600; }
 /* Faint underline so links in running text don't rely on colour alone. */
@@ -407,15 +364,9 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 }
 @media (max-width: 768px) {
 	:root { --fs-prose: 1.05rem; --fs-sub: 1.1rem; }
-	#intro {
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: "photo" "head" "bio";
-	}
-	#intro-image { max-width: 11.25rem; aspect-ratio: 336 / 360; margin: 0 0 var(--s3); }
-	#intro .socials { padding-top: 0.9rem; margin-bottom: 0; font-size: var(--fs-md); }
+	#intro .socials { font-size: var(--fs-md); }
 	#intro .socials li:not(:last-child)::after { margin: 0 0.4rem; }
-	#quick-links { display: grid; grid-template-columns: repeat(3, max-content); gap: 0.4rem 1.6rem; margin-top: var(--s2); }
-	.intro-text { margin-top: var(--s3); }
+	.intro-text { margin-top: var(--s4); }
 	.project-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 	.film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) 0.75rem; }
 	.film-grid--recent { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem 0.5rem; }
@@ -424,6 +375,8 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 	#masthead nav { gap: 0.3rem 1.1rem; }
 }
 @media (max-width: 600px) {
+	/* Six section links in two even rows of three, on every page. */
+	#masthead nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0.35rem 1.5rem; }
 	.cv-list--xp li { display: block; }
 	.cv-list--xp .cv-date { display: block; padding-top: 0; margin-bottom: 0.3rem; }
 	.cover { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
