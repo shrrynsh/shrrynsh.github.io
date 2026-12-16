@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Guidance for Low-Level Perceptual Editing in Unconditional Diffusion Models · Publications · Shreyansh Modi</title>
+	<meta name="description" content="A training-free way to edit sharpness, saturation and contrast in unconditional diffusion models: patch the U-Net bottleneck toward a degradation and guide sampling away from it. CVPR 2026 Workshop on Generative Models for Computer Vision." />
+	<link rel="canonical" href="https://shrrynsh.github.io/publications/perceptual-editing/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Guidance for Low-Level Perceptual Editing in Unconditional Diffusion Models · Publications · Shreyansh Modi" />
+	<meta property="og:description" content="A training-free way to edit sharpness, saturation and contrast in unconditional diffusion models: patch the U-Net bottleneck toward a degradation and guide sampling away from it. CVPR 2026 Workshop on Generative Models for Computer Vision." />
+	<meta property="og:url" content="https://shrrynsh.github.io/publications/perceptual-editing/" />
+	<meta name="color-scheme" content="light" />
+	<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+	<link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+	<link rel="shortcut icon" href="/favicon.ico" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
+	<link rel="stylesheet" href="/assets/css/site.css?v=2026-12-16z" />
+</head>
+
+<body>
+	<a class="skip" href="#main">Skip to content</a>
+	<!-- Icons: Font Awesome Free 5.15.4 and 6.5.2 (X logo) by @fontawesome, https://fontawesome.com, licence CC BY 4.0 (https://fontawesome.com/license/free) -->
+
+	<header id="masthead" class="page">
+		<div class="masthead-inner">
+			<h1><a href="/" title="Home">Shreyansh Modi</a></h1>
+			<nav aria-label="Primary">
+				<a href="/shreyansh_modi_resume.pdf"><svg class="fa-icon" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M336 0H48C21.5 0 0 21.5 0 48v416c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48zM192 128c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H102.4C90 384 80 375.4 80 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2z" /></svg> CV</a>
+				<a href="/publications/" aria-current="page"><svg class="fa-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M448 360V24c0-13.3-10.7-24-24-24H96C43 0 0 43 0 96v320c0 53 43 96 96 96h328c13.3 0 24-10.7 24-24v-16c0-7.5-3.5-14.3-8.9-18.7-4.2-15.4-4.2-59.3 0-74.7 5.4-4.3 8.9-11.1 8.9-18.6zM128 134c0-3.3 2.7-6 6-6h212c3.3 0 6 2.7 6 6v20c0 3.3-2.7 6-6 6H134c-3.3 0-6-2.7-6-6v-20zm0 64c0-3.3 2.7-6 6-6h212c3.3 0 6 2.7 6 6v20c0 3.3-2.7 6-6 6H134c-3.3 0-6-2.7-6-6v-20zm253.4 250H96c-17.7 0-32-14.3-32-32 0-17.6 14.4-32 32-32h285.4c-1.9 17.1-1.9 46.9 0 64z" /></svg> Publications</a>
+				<a href="/projects/"><svg class="fa-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M128,256A128,128,0,1,0,256,384,128,128,0,0,0,128,256Zm379-54.86L400.07,18.29a37.26,37.26,0,0,0-64.14,0L229,201.14C214.76,225.52,232.58,256,261.09,256H474.91C503.42,256,521.24,225.52,507,201.14ZM480,288H320a32,32,0,0,0-32,32V480a32,32,0,0,0,32,32H480a32,32,0,0,0,32-32V320A32,32,0,0,0,480,288Z" /></svg> Projects</a>
+				<a href="/experience/"><svg class="fa-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M320 336c0 8.84-7.16 16-16 16h-96c-8.84 0-16-7.16-16-16v-48H0v144c0 25.6 22.4 48 48 48h416c25.6 0 48-22.4 48-48V288H320v48zm144-208h-80V80c0-25.6-22.4-48-48-48H176c-25.6 0-48 22.4-48 48v48H48c-25.6 0-48 22.4-48 48v80h512v-80c0-25.6-22.4-48-48-48zm-144 0H192V96h128v32z" /></svg> Experience</a>
+				<a href="/writing/"><svg class="fa-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M136.6 138.79a64.003 64.003 0 0 0-43.31 41.35L0 460l14.69 14.69L164.8 324.58c-2.99-6.26-4.8-13.18-4.8-20.58 0-26.51 21.49-48 48-48s48 21.49 48 48-21.49 48-48 48c-7.4 0-14.32-1.81-20.58-4.8L37.31 497.31 52 512l279.86-93.29a64.003 64.003 0 0 0 41.35-43.31L416 224 288 96l-151.4 42.79zm361.34-64.62l-60.11-60.11c-18.75-18.75-49.16-18.75-67.91 0l-56.55 56.55 128.02 128.02 56.55-56.55c18.75-18.75 18.75-49.15 0-67.91z" /></svg> Writing</a>
+				<a href="/know-me/"><svg class="fa-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z" /></svg> Know Me</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main" class="page inner-page">
+
+		<p class="breadcrumb l-text"><a href="/publications/">Publications</a> <span aria-hidden="true">/</span> <span aria-current="page">Perceptual Editing Guidance</span></p>
+
+		<!-- ── Paper ── -->
+		<header class="note-head paper-head l-text">
+			<h2 class="note-title">Guidance for Low-Level Perceptual Editing in Unconditional Diffusion Models</h2>
+			<p class="note-lede">A training-free way to make an unconditional diffusion model’s samples sharper, more saturated or higher in contrast: patch the U-Net toward a degradation, then guide sampling away from it.</p>
+			<p class="cover-authors"><b>Shreyansh Modi</b>, Akshat Tomar, Aarush Aggarwal (equal contribution)</p>
+			<p class="cover-venue"><a href="https://generative-vision.github.io/workshop-CVPR-26/">Generative Models for Computer Vision Workshop, CVPR 2026</a></p>
+			<p class="pub-misc">
+				<a href="https://arxiv.org/abs/2605.31162">Paper</a>
+				<a href="https://github.com/dsgiitr/uncond-diffusion-enhancement">Code</a>
+				<a href="#bibtex">BibTeX</a>
+			</p>
+		</header>
+
+		<!-- ── Write-up ── -->
+		<article class="note project-page paper-page l-text">
+
+			<figure class="figure figure--grid" style="--cols: 3">
+				<div class="figure-body">
+					<div class="compare">
+						<span class="compare-row">Baseline</span>
+						<img src="/assets/img/papers/perceptual-editing/teaser1-baseline.webp" width="400" height="400" alt="Unedited sample: a woman with blonde hair, soft and slightly hazy." />
+						<img src="/assets/img/papers/perceptual-editing/teaser2-baseline.webp" width="342" height="342" alt="Unedited sample: a woman against a green background, washed out." />
+						<img src="/assets/img/papers/perceptual-editing/teaser3-baseline.webp" width="400" height="400" alt="Unedited sample: a man with dark hair, in soft focus." />
+						<span class="compare-row">Ours</span>
+						<img src="/assets/img/papers/perceptual-editing/teaser1-ours.webp" width="400" height="400" alt="The same sample with our guidance: sharper hair and eyes." />
+						<img src="/assets/img/papers/perceptual-editing/teaser2-ours.webp" width="355" height="355" alt="The same sample with our guidance: a crisper face and more colour." />
+						<img src="/assets/img/papers/perceptual-editing/teaser3-ours.webp" width="400" height="400" alt="The same sample with our guidance: sharper hair, eyes and stubble." />
+					</div>
+				</div>
+				<figcaption class="figure-caption"><b>Figure 1. Sharper samples, with no retraining.</b> Samples from an unconditional face model, without editing (top) and with our guidance (bottom). Paper Fig. 1.</figcaption>
+			</figure>
+
+			<ul class="note-points key-points">
+				<li><b>Standard h-space patching fails on low-level edits.</b> Asked for more sharpness, saturation or contrast, it makes FID worse by 3.5 to 7.0%.</li>
+				<li><b>Patching toward the degradation and guiding away from it works.</b> FID improves by 6.1 to 13.9%, and people prefer the results in 68.5 to 76.0% of comparisons.</li>
+				<li><b>The decoder explains the difference.</b> When the bottleneck is pushed against a degradation, the decoder’s non-linear response outweighs the edit and works against it.</li>
+			</ul>
+
+			<section class="note-section">
+				<h3 class="note-label">Abstract</h3>
+				<p>Unconditional diffusion models are strong image priors, but there are few ways to steer them toward better-looking images. The standard training-free tool, h-space patching, adds a concept direction to the bottleneck of the U-Net during sampling. It works for semantic attributes but fails for global, low-level properties such as sharpness, saturation and contrast. We instead patch the bottleneck toward a degradation, such as blur, and use classifier-free guidance to steer sampling away from the degraded prediction. On CelebA-HQ this lowers FID while strengthening each property, and people prefer it to standard patching. An analysis of the decoder explains why the direction of the patch matters.</p>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Method</h3>
+				<p>Adding a fixed direction to the bottleneck of the U-Net, known as h-space, changes attributes such as age or expression in a consistent way (<a href="#ref-kwon2023">Kwon et&nbsp;al., 2023</a>; <a href="#ref-haas2024">Haas et&nbsp;al., 2024</a>). We call this standard patching. To sharpen an image with it, one would subtract a blur direction. We use the same kind of direction, but in two different steps.</p>
+
+				<h4>A direction for each degradation</h4>
+				<p>Each edit starts from a degradation that is easy to apply: blur for sharpness, grayscale for saturation and reduced contrast for contrast (Figure 2).</p>
+				<figure class="figure figure--grid" style="--cols: 4">
+					<div class="figure-body">
+						<div class="compare">
+							<span class="compare-head">Generated sample</span>
+							<span class="compare-head">Blur</span>
+							<span class="compare-head">Grayscale</span>
+							<span class="compare-head">Low contrast</span>
+							<img src="/assets/img/papers/perceptual-editing/deg-clean.webp" width="256" height="256" loading="lazy" alt="A generated face of a man against a turquoise background." />
+							<img src="/assets/img/papers/perceptual-editing/deg-blur.webp" width="256" height="256" loading="lazy" alt="The same face blurred." />
+							<img src="/assets/img/papers/perceptual-editing/deg-gray.webp" width="256" height="256" loading="lazy" alt="The same face in grayscale." />
+							<img src="/assets/img/papers/perceptual-editing/deg-lowcontrast.webp" width="256" height="256" loading="lazy" alt="The same face with reduced contrast." />
+						</div>
+					</div>
+					<figcaption class="figure-caption"><b>Figure 2. Each edit is the opposite of a degradation.</b> A Gaussian blur (21&nbsp;×&nbsp;21 kernel, σ&nbsp;=&nbsp;3), grayscale (BT.601 luma) and contrast cut to 60% around the mean, applied here to a generated face.</figcaption>
+				</figure>
+				<p>We pass 100 clean images and their degraded copies through the frozen U-Net at one timestep <i>k</i> and record the bottleneck activations. The concept vector is the mean difference between the two (Figure 3):</p>
+				<p class="equation">Δ<i>h</i><sub><i>c</i></sub>&nbsp;=&nbsp;(1/<i>N</i>) Σ<sub><i>i</i></sub> (<i>h</i>′<sub><i>k</i>,<i>i</i></sub> − <i>h</i><sub><i>k</i>,<i>i</i></sub>)</p>
+				<figure class="figure">
+					<div class="figure-body"><svg viewBox="0 0 672 126" role="img" aria-label="Diagram of the concept vector. A clean sample and its blurred copy are each encoded by the U-Net and land as two points, h and h prime, in its bottleneck. The arrow from h to h prime is the blur direction, delta h c, averaged over 100 such pairs." xmlns="http://www.w3.org/2000/svg"><defs><marker id="figvec-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686d75"/></marker><marker id="figvec-ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cc4"/></marker></defs><text x="0.0" y="16.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Clean sample</text><image href="/assets/img/papers/perceptual-editing/deg-clean.webp" x="0" y="26" width="96" height="96" preserveAspectRatio="xMidYMid slice"/><rect x="0" y="26" width="96" height="96" fill="none" stroke="#dde1e7"/><text x="672.0" y="16.0" font-size="12" fill="#2a2d33" text-anchor="end" font-weight="600" >Blurred copy</text><image href="/assets/img/papers/perceptual-editing/deg-blur.webp" x="576" y="26" width="96" height="96" preserveAspectRatio="xMidYMid slice"/><rect x="576" y="26" width="96" height="96" fill="none" stroke="#dde1e7"/><rect x="150.0" y="22.0" width="372.0" height="104.0" rx="4" fill="#fbfcfd" stroke="#dde1e7" stroke-width="1"/><text x="336.0" y="120.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >U-Net bottleneck (h-space)</text><line x1="102.0" y1="74.0" x2="205.0" y2="74.0" stroke="#686d75" stroke-width="1.2" marker-end="url(#figvec-ah)"/><line x1="570.0" y1="74.0" x2="467.0" y2="74.0" stroke="#686d75" stroke-width="1.2" marker-end="url(#figvec-ah)"/><text x="123.0" y="66.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >encode</text><text x="549.0" y="66.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >encode</text><line x1="223.0" y1="74.0" x2="448.0" y2="74.0" stroke="#2b6cc4" stroke-width="2.4" marker-end="url(#figvec-ahb)"/><circle cx="214" cy="74.0" r="5.5" fill="#2b6cc4"/><circle cx="458" cy="74.0" r="5.5" fill="#ffffff" stroke="#686d75" stroke-width="1.8"/><text x="214.0" y="98.0" font-size="13" fill="#2b6cc4" text-anchor="middle" font-weight="600" >h</text><text x="458.0" y="98.0" font-size="13" fill="#686d75" text-anchor="middle" font-weight="600" >h′</text><text x="336.0" y="62.0" font-size="15" fill="#2b6cc4" text-anchor="middle" font-weight="600" >Δh<tspan baseline-shift='sub' font-size='74%'>c</tspan></text><text x="336.0" y="94.0" font-size="10.5" fill="#414141" text-anchor="middle" font-weight="400" >blur direction, averaged over 100 pairs</text></svg></div>
+					<figcaption class="figure-caption"><b>Figure 3. The blur direction.</b> A clean sample and its blurred copy, noised to the same step <i>k</i>, land at two points in the U-Net’s bottleneck. The arrow between them, averaged over 100 pairs, is the concept vector Δ<i>h</i><sub><i>c</i></sub>. Paper Fig. 3, simplified.</figcaption>
+				</figure>
+
+				<h4>Patch toward it, then guide away from it</h4>
+				<p>At every sampling step the U-Net runs twice. The plain pass gives the usual noise prediction ε. The patched pass adds the concept vector to the bottleneck, normalised and scaled by η&nbsp;&gt;&nbsp;0, so its prediction ε<sub>patch</sub> points toward a blurrier image. Classifier-free guidance (<a href="#ref-ho2022">Ho and Salimans, 2022</a>) then takes the difference between the two and moves the other way, past ε (Figure 4):</p>
+				<p class="equation">ε<sub><i>w</i></sub>&nbsp;=&nbsp;ε + <i>w</i> (ε − ε<sub>patch</sub>)</p>
+				<figure class="figure">
+					<div class="figure-body"><svg viewBox="0 0 672 216" role="img" aria-label="Diagram of guidance, shown with one face. The patched pass, with the blur direction added, points toward a blurrier image, epsilon patch. The plain pass points toward the usual image, epsilon. Guidance takes the difference between them and continues past epsilon by w times that difference, to epsilon w, a sharper image." xmlns="http://www.w3.org/2000/svg"><defs><marker id="figstep-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686d75"/></marker><marker id="figstep-ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cc4"/></marker></defs><text x="60.0" y="12.0" font-size="12" fill="#2a2d33" text-anchor="middle" font-weight="600" >Patched pass</text><text x="60.0" y="27.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >blur direction added</text><image href="/assets/img/papers/perceptual-editing/sharp-blurred.webp" x="0.0" y="36" width="120" height="120" preserveAspectRatio="xMidYMid slice"/><rect x="0.0" y="36" width="120" height="120" fill="none" stroke="#dde1e7"/><line x1="60.0" y1="160.0" x2="60.0" y2="170.0" stroke="#d5d9df" stroke-width="1"/><text x="244.0" y="12.0" font-size="12" fill="#2a2d33" text-anchor="middle" font-weight="600" >Plain pass</text><text x="244.0" y="27.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >no change</text><image href="/assets/img/papers/perceptual-editing/sharp-baseline.webp" x="184.0" y="36" width="120" height="120" preserveAspectRatio="xMidYMid slice"/><rect x="184.0" y="36" width="120" height="120" fill="none" stroke="#dde1e7"/><line x1="244.0" y1="160.0" x2="244.0" y2="170.0" stroke="#d5d9df" stroke-width="1"/><text x="612.0" y="12.0" font-size="12" fill="#2a2d33" text-anchor="middle" font-weight="600" >Guided</text><text x="612.0" y="27.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >used for sampling</text><image href="/assets/img/papers/perceptual-editing/sharp-ours.webp" x="552.0" y="36" width="120" height="120" preserveAspectRatio="xMidYMid slice"/><rect x="552.0" y="36" width="120" height="120" fill="none" stroke="#dde1e7"/><line x1="612.0" y1="160.0" x2="612.0" y2="170.0" stroke="#d5d9df" stroke-width="1"/><line x1="60.0" y1="182.0" x2="244.0" y2="182.0" stroke="#b3b8c0" stroke-width="1.6"/><line x1="244.0" y1="182.0" x2="604.0" y2="182.0" stroke="#2b6cc4" stroke-width="2.4" marker-end="url(#figstep-ahb)"/><circle cx="60.0" cy="182" r="5" fill="#ffffff" stroke="#686d75" stroke-width="1.6"/><circle cx="244.0" cy="182" r="5" fill="#111111"/><circle cx="612.0" cy="182" r="5.5" fill="#2b6cc4"/><text x="60.0" y="204.0" font-size="13" fill="#686d75" text-anchor="middle" font-weight="600" >ε<tspan baseline-shift='sub' font-size='74%'>patch</tspan></text><text x="244.0" y="204.0" font-size="13" fill="#111111" text-anchor="middle" font-weight="600" >ε</text><text x="612.0" y="204.0" font-size="13" fill="#2b6cc4" text-anchor="middle" font-weight="600" >ε<tspan baseline-shift='sub' font-size='74%'>w</tspan></text><text x="152.0" y="204.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >difference</text><text x="428.0" y="204.0" font-size="10.5" fill="#2b6cc4" text-anchor="middle" font-weight="600" ><tspan font-style='italic'>w</tspan>&nbsp;×&nbsp;difference</text></svg></div>
+					<figcaption class="figure-caption"><b>Figure 4. Guidance moves away from the blurred prediction.</b> The patched pass points toward a blurrier image and the plain pass toward the usual one. Guidance continues past the plain prediction by <i>w</i> times their difference, toward a sharper image. For illustration, the left image is the baseline with the blur applied; the other two are the paper’s samples. Paper Fig. 2, simplified.</figcaption>
+				</figure>
+				<p>Only the bottleneck is patched; the skip connections still carry the encoder’s unpatched features. As in self-attention and perturbed-attention guidance (<a href="#ref-hong2023">Hong et&nbsp;al., 2023</a>; <a href="#ref-ahn2024">Ahn et&nbsp;al., 2024</a>), the prediction to steer away from comes from perturbing the network itself, so nothing is trained. Standard patching is the case η&nbsp;&lt;&nbsp;0 and <i>w</i>&nbsp;=&nbsp;−1: it subtracts the blur direction and samples from that prediction directly.</p>
+
+				<h4>Setup</h4>
+				<div class="table-wrap">
+					<table class="data-table">
+						<caption><b>Table 1.</b> Setup of the main experiments.</caption>
+						<tbody>
+							<tr><td>Model</td><td>Pretrained unconditional DDPM for CelebA-HQ at 256&nbsp;×&nbsp;256, kept frozen</td></tr>
+							<tr><td>Sampling</td><td>30 DDIM steps (<a href="#ref-song2021">Song et&nbsp;al., 2021</a>)</td></tr>
+							<tr><td>Concept vectors</td><td>100 image pairs per degradation, timestep <i>k</i>&nbsp;=&nbsp;50</td></tr>
+							<tr><td>Our method</td><td>η&nbsp;=&nbsp;75, <i>w</i>&nbsp;=&nbsp;2</td></tr>
+							<tr><td>Standard patching</td><td>η&nbsp;=&nbsp;−75, <i>w</i>&nbsp;=&nbsp;−1</td></tr>
+							<tr><td>Image quality</td><td>FID on 10,000 samples per edit</td></tr>
+							<tr><td>Edit strength</td><td>Laplacian variance, mean HSV saturation, RMS contrast</td></tr>
+							<tr><td>Human study</td><td>60 raters, A/B against standard patching, with a “neither” option</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Results</h3>
+				<h4>Guidance edits cleanly where patching damages the image</h4>
+				<p>Standard patching smooths or distorts the face and washes out colour and highlights. Our method makes the intended change evenly, while keeping the composition and the identity of the face (Figure 5).</p>
+				<figure class="figure figure--grid" style="--cols: 3">
+					<div class="figure-body">
+						<div class="compare">
+							<span class="compare-head">Baseline</span>
+							<span class="compare-head">Standard patching</span>
+							<span class="compare-head"><b>Ours</b></span>
+							<span class="compare-row">Sharpness</span>
+							<img src="/assets/img/papers/perceptual-editing/sharp-baseline.webp" width="409" height="409" loading="lazy" alt="Unedited sample: a man against a turquoise background, soft focus." />
+							<img src="/assets/img/papers/perceptual-editing/sharp-std.webp" width="440" height="440" loading="lazy" alt="Standard patching: still soft, with smeared detail." />
+							<img src="/assets/img/papers/perceptual-editing/sharp-ours.webp" width="440" height="440" loading="lazy" alt="Ours: sharp eyes, hair and stubble." />
+							<span class="compare-row">Saturation</span>
+							<img src="/assets/img/papers/perceptual-editing/sat-baseline.webp" width="405" height="405" loading="lazy" alt="Unedited sample: an older man in muted yellow tones." />
+							<img src="/assets/img/papers/perceptual-editing/sat-std.webp" width="440" height="440" loading="lazy" alt="Standard patching: washed out, with a smeared face." />
+							<img src="/assets/img/papers/perceptual-editing/sat-ours.webp" width="440" height="440" loading="lazy" alt="Ours: vivid skin tones and a colourful background." />
+							<span class="compare-row">Contrast</span>
+							<img src="/assets/img/papers/perceptual-editing/con-baseline.webp" width="411" height="411" loading="lazy" alt="Unedited sample: a woman with blonde hair, flat lighting." />
+							<img src="/assets/img/papers/perceptual-editing/con-std.webp" width="440" height="440" loading="lazy" alt="Standard patching: flatter, with a distorted mouth." />
+							<img src="/assets/img/papers/perceptual-editing/con-ours.webp" width="440" height="440" loading="lazy" alt="Ours: deeper shadows and brighter highlights." />
+						</div>
+					</div>
+					<figcaption class="figure-caption"><b>Figure 5. The same samples, edited both ways.</b> Each row starts from the same noise, and the first column is the unedited sample. Guidance scale <i>w</i>&nbsp;=&nbsp;1.5. Paper Fig. 4.</figcaption>
+				</figure>
+
+				<h4>Better image quality and stronger edits</h4>
+				<p>Standard patching raises FID for every edit. Guidance lowers it, by up to 13.9% for contrast, and every measure of edit strength rises: the Laplacian variance more than doubles, from 143.8 to 386.5 (Table 2).</p>
+				<div class="table-wrap">
+					<table class="data-table">
+						<caption><b>Table 2.</b> Results on CelebA-HQ. FID is absolute for the baseline and a change from it for the two methods (lower is better). The edit measures are absolute values (higher is better). Paper Table 1.</caption>
+						<thead>
+							<tr><th scope="col">Edit</th><th scope="col">Measure</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">Standard patching</th><th scope="col" class="num">Ours</th></tr>
+						</thead>
+						<tbody>
+							<tr><td rowspan="2">Sharpness</td><td>FID</td><td class="num">25.43</td><td class="num">+3.54%</td><td class="num">−6.07%</td></tr>
+							<tr class="is-cont"><td>Laplacian variance</td><td class="num">143.77</td><td class="num">212.72</td><td class="num">386.45</td></tr>
+							<tr><td rowspan="2">Saturation</td><td>FID</td><td class="num">25.43</td><td class="num">+7.03%</td><td class="num">−7.76%</td></tr>
+							<tr class="is-cont"><td>Mean saturation</td><td class="num">0.43</td><td class="num">0.44</td><td class="num">0.47</td></tr>
+							<tr><td rowspan="2">Contrast</td><td>FID</td><td class="num">25.43</td><td class="num">+4.85%</td><td class="num">−13.90%</td></tr>
+							<tr class="is-cont"><td>RMS contrast</td><td class="num">0.18</td><td class="num">0.17</td><td class="num">0.21</td></tr>
+						</tbody>
+					</table>
+				</div>
+
+				<h4>People prefer it</h4>
+				<p>Raters saw our sample and the standard-patching sample from the same starting noise and picked the one that better showed the edit. They chose ours in about three of every four comparisons for sharpness and saturation, and in two of three for contrast (Figure 6).</p>
+				<figure class="figure">
+					<div class="figure-body"><svg viewBox="0 0 672 164" role="img" aria-label="Stacked bar chart of the human study. Sharpness: ours 76.0 percent, standard patching 17.2, neither 6.7. Saturation: ours 74.9, standard patching 11.9, neither 13.2. Contrast: ours 68.5, standard patching 18.5, neither 13.0." xmlns="http://www.w3.org/2000/svg"><defs><marker id="figpref-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686d75"/></marker><marker id="figpref-ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cc4"/></marker></defs><rect x="84" y="3" width="11" height="11" rx="2" fill="#2b6cc4"/><text x="101.0" y="13.0" font-size="11.5" fill="#414141" text-anchor="start" font-weight="400" >Ours</text><rect x="151.4" y="3" width="11" height="11" rx="2" fill="#a9b0ba"/><text x="168.4" y="13.0" font-size="11.5" fill="#414141" text-anchor="start" font-weight="400" >Standard patching</text><rect x="304.6" y="3" width="11" height="11" rx="2" fill="#d5d9df"/><text x="321.6" y="13.0" font-size="11.5" fill="#414141" text-anchor="start" font-weight="400" >Neither</text><text x="0.0" y="46.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Sharpness</text><rect x="84.0" y="28" width="446.9" height="26" fill="#2b6cc4"/><text x="307.4" y="45.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >76.0%</text><rect x="530.9" y="28" width="101.1" height="26" fill="#a9b0ba"/><text x="581.4" y="45.5" font-size="11" fill="#2a2d33" text-anchor="middle" font-weight="400" >17.2%</text><rect x="632.0" y="28" width="39.4" height="26" fill="#d5d9df"/><text x="651.7" y="45.5" font-size="11" fill="#2a2d33" text-anchor="middle" font-weight="400" >6.7%</text><text x="0.0" y="86.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Saturation</text><rect x="84.0" y="68" width="440.4" height="26" fill="#2b6cc4"/><text x="304.2" y="85.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >74.9%</text><rect x="524.4" y="68" width="70.0" height="26" fill="#a9b0ba"/><text x="559.4" y="85.5" font-size="11" fill="#2a2d33" text-anchor="middle" font-weight="400" >11.9%</text><rect x="594.4" y="68" width="77.6" height="26" fill="#d5d9df"/><text x="633.2" y="85.5" font-size="11" fill="#2a2d33" text-anchor="middle" font-weight="400" >13.2%</text><text x="0.0" y="126.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Contrast</text><rect x="84.0" y="108" width="402.8" height="26" fill="#2b6cc4"/><text x="285.4" y="125.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >68.5%</text><rect x="486.8" y="108" width="108.8" height="26" fill="#a9b0ba"/><text x="541.2" y="125.5" font-size="11" fill="#2a2d33" text-anchor="middle" font-weight="400" >18.5%</text><rect x="595.6" y="108" width="76.4" height="26" fill="#d5d9df"/><text x="633.8" y="125.5" font-size="11" fill="#2a2d33" text-anchor="middle" font-weight="400" >13.0%</text><line x1="84.0" y1="140.0" x2="84.0" y2="145.0" stroke="#b3b8c0" stroke-width="1"/><text x="84.0" y="158.0" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >0%</text><line x1="231.0" y1="140.0" x2="231.0" y2="145.0" stroke="#b3b8c0" stroke-width="1"/><text x="231.0" y="158.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >25%</text><line x1="378.0" y1="140.0" x2="378.0" y2="145.0" stroke="#b3b8c0" stroke-width="1"/><text x="378.0" y="158.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >50%</text><line x1="525.0" y1="140.0" x2="525.0" y2="145.0" stroke="#b3b8c0" stroke-width="1"/><text x="525.0" y="158.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >75%</text><line x1="672.0" y1="140.0" x2="672.0" y2="145.0" stroke="#b3b8c0" stroke-width="1"/><text x="672.0" y="158.0" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >100%</text></svg></div>
+					<figcaption class="figure-caption"><b>Figure 6. Raters choose guidance for every edit.</b> Choices of the 60 raters in the comparison with standard patching. Paper Fig. 5.</figcaption>
+				</figure>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Analysis</h3>
+				<h4>Why the direction of the patch matters</h4>
+				<p>If the decoder were linear, patching with +η or −η would give mirror-image results. To test how far it is from linear, we expand the decoder’s response to the patch in a Taylor series and compare the higher-order remainder R<sub>≥2</sub> with the whole guidance update:</p>
+				<p class="equation">ρ&nbsp;=&nbsp;‖<i>w</i> R<sub>≥2</sub>‖ / ‖ε<sub><i>w</i></sub> − ε‖</p>
+				<p>Above ρ&nbsp;=&nbsp;1 the remainder is larger than the update itself, which can only happen if it points against the first-order term: the decoder is undoing the edit.</p>
+				<p>Patching toward the degradation keeps ρ at or below 1 for the whole of sampling. Patching against it, as standard patching does, pushes ρ above 1 early in sampling, with peaks of 2.45 for sharpness, 3.90 for saturation and 3.80 for contrast (Figure 7). The decoder’s attention is also less focused under negative patches, which fits a bottleneck that disagrees with the unpatched features arriving through the skip connections.</p>
+				<figure class="figure">
+					<div class="figure-body"><svg viewBox="0 0 672 330" role="img" aria-label="Six line charts over the sampling trajectory, for sharpness, saturation and contrast. Top row: the residual ratio rho. Patching toward the degradation stays below 1 throughout, with a minimum of about 0.63 to 0.68. Patching against it rises above 1 and peaks at about 2.4 for sharpness, 3.9 for saturation and 3.8 for contrast, then returns to 1 at the end. Bottom row: decoder attention entropy, which is lower when patching toward the degradation for most of the trajectory." xmlns="http://www.w3.org/2000/svg"><defs><marker id="figrho-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686d75"/></marker><marker id="figrho-ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cc4"/></marker></defs><line x1="46.0" y1="9.0" x2="70.0" y2="9.0" stroke="#2b6cc4" stroke-width="2"/><text x="76.0" y="13.0" font-size="11.5" fill="#414141" text-anchor="start" font-weight="400" >Toward the degradation (ours, η&nbsp;&gt;&nbsp;0)</text><line x1="328.0" y1="9.0" x2="352.0" y2="9.0" stroke="#686d75" stroke-width="1.7" stroke-dasharray="5 3"/><text x="358.0" y="13.0" font-size="11.5" fill="#414141" text-anchor="start" font-weight="400" >Against it (standard patching, η&nbsp;&lt;&nbsp;0)</text><text x="46.0" y="42.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Sharpness</text><line x1="46.0" y1="52.0" x2="46.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="95.5" y1="52.0" x2="95.5" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="145.0" y1="52.0" x2="145.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="194.5" y1="52.0" x2="194.5" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="244.0" y1="52.0" x2="244.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="46.0" y1="151.4" x2="244.0" y2="151.4" stroke="#dde1e7" stroke-width="0.8"/><text x="40.0" y="154.9" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >1</text><line x1="46.0" y1="118.3" x2="244.0" y2="118.3" stroke="#dde1e7" stroke-width="0.8"/><text x="40.0" y="121.8" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >2</text><line x1="46.0" y1="85.1" x2="244.0" y2="85.1" stroke="#dde1e7" stroke-width="0.8"/><text x="40.0" y="88.6" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >3</text><line x1="46.0" y1="52.0" x2="244.0" y2="52.0" stroke="#dde1e7" stroke-width="0.8"/><text x="40.0" y="55.5" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >4</text><line x1="46.0" y1="168.0" x2="244.0" y2="168.0" stroke="#b3b8c0" stroke-width="1"/><line x1="46.0" y1="151.4" x2="244.0" y2="151.4" stroke="#b3b8c0" stroke-width="1" stroke-dasharray="2 3"/><polyline points="54.6,159.9 61.1,155.6 61.1,155.6 67.6,149.3 67.6,149.3 74.2,142.6 74.2,142.6 80.7,138.0 80.7,138.0 87.2,135.3 93.8,133.0 93.8,133.0 100.3,130.9 100.3,130.9 106.8,128.6 106.8,128.6 113.4,126.3 113.4,126.3 119.9,123.7 119.9,123.7 126.4,121.3 126.4,121.3 133.0,119.2 133.0,119.2 139.5,116.8 139.5,116.8 146.0,114.7 146.0,114.7 152.5,112.7 159.1,110.8 159.1,110.8 165.6,108.9 165.6,108.9 172.1,107.4 178.7,106.0 178.7,106.0 185.2,104.8 185.2,104.8 191.7,103.9 191.7,103.9 198.3,103.5 198.3,103.5 204.8,104.1 204.8,104.1 211.3,106.1 211.3,106.1 217.9,110.4 217.9,110.4 224.4,118.4 224.4,118.4 230.9,131.3 230.9,131.3 237.5,146.5 237.5,146.5 244.0,151.4" fill="none" stroke="#686d75" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/><polyline points="54.6,153.9 61.1,152.9 61.1,152.9 67.6,152.3 67.6,152.3 74.2,152.1 74.2,152.1 80.7,152.5 80.7,152.5 87.2,153.6 87.2,153.6 93.8,155.4 93.8,155.4 100.3,157.5 100.3,157.5 106.8,159.7 106.8,159.7 113.4,161.7 113.4,161.7 119.9,163.0 119.9,163.0 126.4,163.7 126.4,163.7 133.0,163.7 133.0,163.7 139.5,163.2 139.5,163.2 146.0,162.4 146.0,162.4 152.5,161.5 152.5,161.5 159.1,160.5 159.1,160.5 165.6,159.5 165.6,159.5 172.1,158.6 172.1,158.6 178.7,157.8 178.7,157.8 185.2,157.0 185.2,157.0 191.7,156.2 191.7,156.2 198.3,155.6 198.3,155.6 204.8,155.0 204.8,155.0 211.3,154.5 211.3,154.5 217.9,154.1 217.9,154.1 224.4,153.8 224.4,153.8 230.9,153.5 230.9,153.5 237.5,152.2 237.5,152.2 244.0,151.4" fill="none" stroke="#2b6cc4" stroke-width="1.9" stroke-linejoin="round"/><line x1="46.0" y1="190.0" x2="46.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="95.5" y1="190.0" x2="95.5" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="145.0" y1="190.0" x2="145.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="194.5" y1="190.0" x2="194.5" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="244.0" y1="190.0" x2="244.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="46.0" y1="290.0" x2="244.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="46.0" y1="265.0" x2="244.0" y2="265.0" stroke="#dde1e7" stroke-width="0.8"/><text x="40.0" y="268.5" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >4.0</text><line x1="46.0" y1="240.0" x2="244.0" y2="240.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="46.0" y1="215.0" x2="244.0" y2="215.0" stroke="#dde1e7" stroke-width="0.8"/><text x="40.0" y="218.5" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >5.0</text><line x1="46.0" y1="190.0" x2="244.0" y2="190.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="46.0" y1="290.0" x2="244.0" y2="290.0" stroke="#b3b8c0" stroke-width="1"/><polyline points="54.5,211.0 61.0,216.6 61.0,216.6 67.5,219.8 67.5,219.8 74.1,224.5 74.1,224.5 80.6,228.4 80.6,228.4 87.2,231.8 87.2,231.8 93.7,234.2 93.7,234.2 100.2,236.1 100.2,236.1 106.8,237.2 106.8,237.2 113.3,238.1 113.3,238.1 119.8,239.0 119.8,239.0 126.4,239.4 126.4,239.4 132.9,239.8 132.9,239.8 139.4,240.3 139.4,240.3 146.0,241.0 146.0,241.0 152.5,241.6 152.5,241.6 159.0,242.4 159.0,242.4 165.6,243.1 165.6,243.1 172.1,244.1 172.1,244.1 178.6,245.0 178.6,245.0 185.2,245.9 185.2,245.9 191.7,246.8 198.2,247.6 198.2,247.6 204.8,248.5 204.8,248.5 211.3,249.5 211.3,249.5 217.8,250.7 217.8,250.7 224.4,252.3 224.4,252.3 230.9,255.0 230.9,255.0 237.4,259.0 237.4,259.0 244.0,202.4" fill="none" stroke="#686d75" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/><polyline points="54.5,211.5 61.0,222.9 61.0,222.9 67.5,229.2 67.5,229.2 74.1,237.0 74.1,237.0 80.6,244.3 80.6,244.3 87.2,251.1 87.2,251.1 93.7,256.8 93.7,256.8 100.2,261.2 100.2,261.2 106.8,263.8 106.8,263.8 113.3,265.4 113.3,265.4 119.8,266.7 119.8,266.7 126.4,266.5 126.4,266.5 132.9,266.4 132.9,266.4 139.4,266.3 139.4,266.3 146.0,266.5 146.0,266.5 152.5,266.8 152.5,266.8 159.0,267.2 159.0,267.2 165.6,267.9 165.6,267.9 172.1,268.7 172.1,268.7 178.6,269.4 178.6,269.4 185.2,270.2 185.2,270.2 191.7,271.1 191.7,271.1 198.2,271.9 198.2,271.9 204.8,272.7 204.8,272.7 211.3,273.8 211.3,273.8 217.8,274.9 217.8,274.9 224.4,276.5 224.4,276.5 230.9,279.0 230.9,279.0 237.4,281.7 237.4,281.7 244.0,197.6" fill="none" stroke="#2b6cc4" stroke-width="1.9" stroke-linejoin="round"/><text x="46.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >1000</text><text x="145.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >500</text><text x="244.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >0</text><text x="260.0" y="42.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Saturation</text><line x1="260.0" y1="52.0" x2="260.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="309.5" y1="52.0" x2="309.5" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="359.0" y1="52.0" x2="359.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="408.5" y1="52.0" x2="408.5" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="458.0" y1="52.0" x2="458.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="151.4" x2="458.0" y2="151.4" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="118.3" x2="458.0" y2="118.3" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="85.1" x2="458.0" y2="85.1" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="52.0" x2="458.0" y2="52.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="168.0" x2="458.0" y2="168.0" stroke="#b3b8c0" stroke-width="1"/><line x1="260.0" y1="151.4" x2="458.0" y2="151.4" stroke="#b3b8c0" stroke-width="1" stroke-dasharray="2 3"/><polyline points="268.5,141.6 275.0,137.3 275.0,137.3 281.5,134.5 281.5,134.5 288.1,132.7 288.1,132.7 294.6,130.2 294.6,130.2 301.2,129.2 301.2,129.2 307.7,127.7 307.7,127.7 314.2,125.3 314.2,125.3 320.8,121.9 320.8,121.9 327.3,117.3 327.3,117.3 333.8,111.0 333.8,111.0 340.4,104.1 340.4,104.1 346.9,96.9 346.9,96.9 353.4,89.3 353.4,89.3 360.0,82.6 360.0,82.6 366.5,76.3 366.5,76.3 373.0,70.9 373.0,70.9 379.6,66.2 379.6,66.2 386.1,62.5 386.1,62.5 392.6,59.4 392.6,59.4 399.2,57.1 399.2,57.1 405.7,55.7 405.7,55.7 412.3,55.5 412.3,55.5 418.8,56.9 418.8,56.9 425.3,60.9 425.3,60.9 431.9,68.8 431.9,68.8 438.4,82.6 438.4,82.6 444.9,104.9 444.9,104.9 451.5,135.4 451.5,135.4 458.0,151.2" fill="none" stroke="#686d75" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/><polyline points="268.5,157.3 275.0,155.2 275.0,155.2 281.5,153.9 281.5,153.9 288.1,153.2 288.1,153.2 294.6,153.5 294.6,153.5 301.2,154.8 301.2,154.8 307.7,156.6 307.7,156.6 314.2,158.5 314.2,158.5 320.8,160.0 320.8,160.0 327.3,161.2 327.3,161.2 333.8,161.8 333.8,161.8 340.4,162.0 340.4,162.0 346.9,161.6 346.9,161.6 353.4,161.0 353.4,161.0 360.0,160.2 360.0,160.2 366.5,159.4 366.5,159.4 373.0,158.5 373.0,158.5 379.6,157.6 379.6,157.6 386.1,156.7 386.1,156.7 392.6,155.9 392.6,155.9 399.2,155.2 399.2,155.2 405.7,154.4 405.7,154.4 412.3,153.7 412.3,153.7 418.8,153.1 418.8,153.1 425.3,152.6 425.3,152.6 431.9,152.3 431.9,152.3 438.4,152.2 438.4,152.2 444.9,152.5 444.9,152.5 451.5,152.1 451.5,152.1 458.0,151.4" fill="none" stroke="#2b6cc4" stroke-width="1.9" stroke-linejoin="round"/><line x1="260.0" y1="190.0" x2="260.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="309.5" y1="190.0" x2="309.5" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="359.0" y1="190.0" x2="359.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="408.5" y1="190.0" x2="408.5" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="458.0" y1="190.0" x2="458.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="290.0" x2="458.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="265.0" x2="458.0" y2="265.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="240.0" x2="458.0" y2="240.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="215.0" x2="458.0" y2="215.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="190.0" x2="458.0" y2="190.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="260.0" y1="290.0" x2="458.0" y2="290.0" stroke="#b3b8c0" stroke-width="1"/><polyline points="268.5,221.8 275.0,224.3 275.0,224.3 281.5,225.6 288.1,227.6 294.6,229.8 294.6,229.8 301.1,232.1 301.1,232.1 307.7,234.0 307.7,234.0 314.2,236.0 314.2,236.0 320.8,237.3 320.8,237.3 327.3,238.7 327.3,238.7 333.9,240.3 333.9,240.3 340.4,241.1 340.4,241.1 346.9,242.1 346.9,242.1 353.5,242.8 353.5,242.8 360.0,243.7 366.5,244.4 366.5,244.4 373.1,245.2 373.1,245.2 379.6,245.9 379.6,245.9 386.1,246.7 386.1,246.7 392.7,247.4 392.7,247.4 399.2,248.2 399.2,248.2 405.8,249.0 405.8,249.0 412.3,249.7 412.3,249.7 418.9,250.4 418.9,250.4 425.4,251.3 425.4,251.3 431.9,252.2 431.9,252.2 438.5,253.4 438.5,253.4 445.0,255.4 445.0,255.4 451.5,257.9 451.5,257.9 458.1,206.3" fill="none" stroke="#686d75" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/><polyline points="268.5,211.3 275.0,222.7 275.0,222.7 281.5,229.0 281.5,229.0 288.1,236.7 288.1,236.7 294.6,244.0 294.6,244.0 301.1,250.6 301.1,250.6 307.7,256.2 307.7,256.2 314.2,260.5 314.2,260.5 320.8,263.1 320.8,263.1 327.3,264.7 327.3,264.7 333.9,265.9 333.9,265.9 340.4,265.9 340.4,265.9 346.9,265.8 346.9,265.8 353.5,265.8 360.0,266.0 360.0,266.0 366.5,266.3 366.5,266.3 373.1,266.7 373.1,266.7 379.6,267.4 379.6,267.4 386.1,268.2 386.1,268.2 392.7,268.9 392.7,268.9 399.2,269.8 399.2,269.8 405.8,270.6 405.8,270.6 412.3,271.5 412.3,271.5 418.9,272.3 418.9,272.3 425.4,273.4 431.9,274.5 438.5,276.2 438.5,276.2 445.0,278.7 445.0,278.7 451.5,281.5 451.5,281.5 458.1,197.7" fill="none" stroke="#2b6cc4" stroke-width="1.9" stroke-linejoin="round"/><text x="260.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >1000</text><text x="359.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >500</text><text x="458.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >0</text><text x="474.0" y="42.0" font-size="12" fill="#2a2d33" text-anchor="start" font-weight="600" >Contrast</text><line x1="474.0" y1="52.0" x2="474.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="523.5" y1="52.0" x2="523.5" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="573.0" y1="52.0" x2="573.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="622.5" y1="52.0" x2="622.5" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="672.0" y1="52.0" x2="672.0" y2="168.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="151.4" x2="672.0" y2="151.4" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="118.3" x2="672.0" y2="118.3" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="85.1" x2="672.0" y2="85.1" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="52.0" x2="672.0" y2="52.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="168.0" x2="672.0" y2="168.0" stroke="#b3b8c0" stroke-width="1"/><line x1="474.0" y1="151.4" x2="672.0" y2="151.4" stroke="#b3b8c0" stroke-width="1" stroke-dasharray="2 3"/><polyline points="482.5,147.3 489.0,143.6 489.0,143.6 495.5,137.2 495.5,137.2 502.1,130.3 502.1,130.3 508.6,124.6 508.6,124.6 515.2,121.3 515.2,121.3 521.7,118.1 521.7,118.1 528.2,115.3 528.2,115.3 534.8,112.2 534.8,112.2 541.3,108.5 541.3,108.5 547.8,103.7 547.8,103.7 554.4,98.4 554.4,98.4 560.9,93.2 560.9,93.2 567.4,87.4 567.4,87.4 574.0,82.2 574.0,82.2 580.5,77.4 580.5,77.4 587.1,72.9 587.1,72.9 593.6,68.8 593.6,68.8 600.1,65.4 600.1,65.4 606.7,62.6 606.7,62.6 613.2,60.4 613.2,60.4 619.7,59.0 619.7,59.0 626.3,58.7 626.3,58.7 632.8,60.1 632.8,60.1 639.3,64.1 639.3,64.1 645.9,72.0 645.9,72.0 652.4,86.0 652.4,86.0 659.0,108.4 659.0,108.4 665.5,138.2 665.5,138.2 672.0,151.3" fill="none" stroke="#686d75" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/><polyline points="482.5,156.2 489.0,154.1 489.0,154.1 495.5,153.6 495.5,153.6 502.1,154.2 502.1,154.2 508.6,155.6 508.6,155.6 515.2,157.5 515.2,157.5 521.7,159.6 521.7,159.6 528.2,161.3 528.2,161.3 534.8,162.5 534.8,162.5 541.3,163.4 541.3,163.4 547.8,163.5 547.8,163.5 554.4,163.4 554.4,163.4 560.9,162.8 560.9,162.8 567.4,162.0 567.4,162.0 574.0,161.0 574.0,161.0 580.5,160.1 580.5,160.1 587.1,159.1 587.1,159.1 593.6,158.1 593.6,158.1 600.1,157.2 600.1,157.2 606.7,156.4 606.7,156.4 613.2,155.6 613.2,155.6 619.7,154.8 619.7,154.8 626.3,154.1 626.3,154.1 632.8,153.5 632.8,153.5 639.3,153.0 639.3,153.0 645.9,152.7 645.9,152.7 652.4,152.5 652.4,152.5 659.0,152.6 659.0,152.6 665.5,152.0 665.5,152.0 672.0,151.5" fill="none" stroke="#2b6cc4" stroke-width="1.9" stroke-linejoin="round"/><line x1="474.0" y1="190.0" x2="474.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="523.5" y1="190.0" x2="523.5" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="573.0" y1="190.0" x2="573.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="622.5" y1="190.0" x2="622.5" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="672.0" y1="190.0" x2="672.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="290.0" x2="672.0" y2="290.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="265.0" x2="672.0" y2="265.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="240.0" x2="672.0" y2="240.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="215.0" x2="672.0" y2="215.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="190.0" x2="672.0" y2="190.0" stroke="#dde1e7" stroke-width="0.8"/><line x1="474.0" y1="290.0" x2="672.0" y2="290.0" stroke="#b3b8c0" stroke-width="1"/><polyline points="482.5,217.7 489.0,220.2 489.0,220.2 495.6,221.7 495.6,221.7 502.1,223.7 502.1,223.7 508.6,226.1 508.6,226.1 515.2,228.5 515.2,228.5 521.7,230.9 521.7,230.9 528.3,233.0 528.3,233.0 534.8,235.2 534.8,235.2 541.3,237.2 541.3,237.2 547.9,239.3 547.9,239.3 554.4,240.9 554.4,240.9 560.9,242.4 567.5,243.8 567.5,243.8 574.0,244.9 574.0,244.9 580.5,245.9 580.5,245.9 587.1,246.9 587.1,246.9 593.6,247.9 593.6,247.9 600.1,248.7 600.1,248.7 606.7,249.6 606.7,249.6 613.2,250.5 613.2,250.5 619.7,251.4 619.7,251.4 626.3,252.2 626.3,252.2 632.8,252.9 639.3,253.9 639.3,253.9 645.9,254.9 645.9,254.9 652.4,256.4 652.4,256.4 658.9,258.7 658.9,258.7 665.4,262.3 665.4,262.3 672.0,209.8" fill="none" stroke="#686d75" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/><polyline points="482.5,211.4 489.0,222.8 489.0,222.8 495.6,229.1 495.6,229.1 502.1,237.0 502.1,237.0 508.6,244.4 508.6,244.4 515.2,251.3 515.2,251.3 521.7,257.0 521.7,257.0 528.3,261.3 528.3,261.3 534.8,264.0 534.8,264.0 541.3,265.7 541.3,265.7 547.9,267.0 547.9,267.0 554.4,266.9 560.9,266.8 560.9,266.8 567.5,266.8 567.5,266.8 574.0,266.9 574.0,266.9 580.5,267.2 580.5,267.2 587.1,267.7 587.1,267.7 593.6,268.4 593.6,268.4 600.1,269.2 600.1,269.2 606.7,269.9 606.7,269.9 613.2,270.7 613.2,270.7 619.7,271.6 619.7,271.6 626.3,272.4 626.3,272.4 632.8,273.3 639.3,274.3 639.3,274.3 645.9,275.5 645.9,275.5 652.4,277.1 652.4,277.1 658.9,279.6 658.9,279.6 665.4,282.3 665.4,282.3 672.0,197.7" fill="none" stroke="#2b6cc4" stroke-width="1.9" stroke-linejoin="round"/><text x="474.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >1000</text><text x="573.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >500</text><text x="672.0" y="305.0" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >0</text><text x="145.0" y="146.4" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >ρ&nbsp;=&nbsp;1</text><text x="0.0" y="0.0" font-size="11.5" fill="#2a2d33" text-anchor="middle" font-weight="600" transform="translate(11 110.0) rotate(-90)">Residual ratio ρ</text><text x="0.0" y="0.0" font-size="11.5" fill="#2a2d33" text-anchor="middle" font-weight="600" transform="translate(11 240.0) rotate(-90)">Attention entropy</text><text x="359.0" y="323.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >Timestep (sampling runs from left to right)</text></svg></div>
+					<figcaption class="figure-caption"><b>Figure 7. Only patches against the degradation push ρ above 1.</b> Residual ratio (top) and decoder attention entropy (bottom) through sampling. Paper Figs. 6–8, redrawn.</figcaption>
+				</figure>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Ablations</h3>
+				<h4>Churches as well as faces</h4>
+				<p>On LSUN Church, with the same procedure and the blur direction, standard patching again adds artifacts while guidance sharpens (Figure 8). The failure of standard patching comes from the decoder, not from the shape of a face model’s h-space.</p>
+				<figure class="figure figure--grid" style="--cols: 3">
+					<div class="figure-body">
+						<div class="compare">
+							<span class="compare-head">Baseline</span>
+							<span class="compare-head">Standard patching</span>
+							<span class="compare-head"><b>Ours</b></span>
+							<img src="/assets/img/papers/perceptual-editing/church1-baseline.webp" width="420" height="420" loading="lazy" alt="Unedited sample: a brick church behind trees, soft and faded." />
+							<img src="/assets/img/papers/perceptual-editing/church1-std.webp" width="420" height="420" loading="lazy" alt="Standard patching: the same scene with harsh, noisy texture." />
+							<img src="/assets/img/papers/perceptual-editing/church1-ours.webp" width="420" height="420" loading="lazy" alt="Ours: a sharp, detailed stone church with a tower." />
+							<img src="/assets/img/papers/perceptual-editing/church2-baseline.webp" width="420" height="420" loading="lazy" alt="Unedited sample: a white church with a steeple under a blue sky." />
+							<img src="/assets/img/papers/perceptual-editing/church2-std.webp" width="420" height="420" loading="lazy" alt="Standard patching: the same church with streaks and distorted structure." />
+							<img src="/assets/img/papers/perceptual-editing/church2-ours.webp" width="420" height="420" loading="lazy" alt="Ours: the same church, sharper and clean." />
+						</div>
+					</div>
+					<figcaption class="figure-caption"><b>Figure 8. The same pattern on churches.</b> Sharpness edits on LSUN Church. Paper Fig. 10.</figcaption>
+				</figure>
+
+				<h4>Semantic directions</h4>
+				<p>The method also works for attributes. With Smiling and Male directions from CelebA-HQ labels (<a href="#ref-liu2015">Liu et&nbsp;al., 2015</a>), it matches standard patching in CLIP score (<a href="#ref-radford2021">Radford et&nbsp;al., 2021</a>) and keeps more of the rest of the image (Table 3, Figure 9).</p>
+				<div class="table-wrap">
+					<table class="data-table">
+						<caption><b>Table 3.</b> CLIP score for semantic edits on CelebA-HQ (higher is better). Paper Table 2.</caption>
+						<thead>
+							<tr><th scope="col">Method</th><th scope="col" class="num">Smiling</th><th scope="col" class="num">Male</th></tr>
+						</thead>
+						<tbody>
+							<tr class="is-ref"><td>Baseline</td><td class="num">0.43</td><td class="num">0.51</td></tr>
+							<tr><td>Standard patching</td><td class="num">0.76</td><td class="num">0.74</td></tr>
+							<tr><td>Ours</td><td class="num">0.73</td><td class="num">0.75</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<figure class="figure figure--grid" style="--cols: 3">
+					<div class="figure-body">
+						<div class="compare">
+							<span class="compare-head">Baseline</span>
+							<span class="compare-head">Standard patching</span>
+							<span class="compare-head"><b>Ours</b></span>
+							<span class="compare-row">Male</span>
+							<img src="/assets/img/papers/perceptual-editing/male-baseline.webp" width="400" height="400" loading="lazy" alt="Unedited sample: a smiling woman with shoulder-length hair." />
+							<img src="/assets/img/papers/perceptual-editing/male-std.webp" width="400" height="400" loading="lazy" alt="Standard patching: a man with a grey beard." />
+							<img src="/assets/img/papers/perceptual-editing/male-ours.webp" width="400" height="400" loading="lazy" alt="Ours: a man with a beard, with lighting and pose closer to the original." />
+							<span class="compare-row">Smiling</span>
+							<img src="/assets/img/papers/perceptual-editing/smile-baseline.webp" width="400" height="400" loading="lazy" alt="Unedited sample: a woman with long wavy hair and a neutral expression." />
+							<img src="/assets/img/papers/perceptual-editing/smile-std.webp" width="400" height="400" loading="lazy" alt="Standard patching: a broadly smiling woman whose face and hair have changed." />
+							<img src="/assets/img/papers/perceptual-editing/smile-ours.webp" width="400" height="400" loading="lazy" alt="Ours: the same woman, now smiling, with her face and hair kept." />
+						</div>
+					</div>
+					<figcaption class="figure-caption"><b>Figure 9. Both add the attribute; guidance keeps more of the face.</b> Semantic edits on CelebA-HQ. Paper Fig. 11.</figcaption>
+				</figure>
+
+				<h4>Guiding only the last steps</h4>
+				<p>Guidance doubles the cost of sampling. But clean and degraded activations only become clearly separable late in sampling, as linear discriminant analysis shows (<a href="#ref-fisher1936">Fisher, 1936</a>), so early guidance adds little. Guiding only the last 60% of steps keeps about 90% of the sharpness gain at 1.6× instead of 2× the cost of an unguided run (Figure 10).</p>
+				<figure class="figure">
+					<div class="figure-body"><svg viewBox="0 0 672 190" role="img" aria-label="Line chart of Laplacian variance against the fraction f of sampling steps that are guided. f&nbsp;=&nbsp;0: 135; 0.2: 156; 0.4: 212; 0.6: 299; 0.8: 307; 1.0: 313. The cost relative to an unguided run is 1 + f, from 1.0 to 2.0 times." xmlns="http://www.w3.org/2000/svg"><defs><marker id="figfrac-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686d75"/></marker><marker id="figfrac-ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cc4"/></marker></defs><line x1="84.0" y1="127.0" x2="652.0" y2="127.0" stroke="#dde1e7" stroke-width="0.8"/><text x="76.0" y="130.5" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >150</text><line x1="84.0" y1="98.3" x2="652.0" y2="98.3" stroke="#dde1e7" stroke-width="0.8"/><text x="76.0" y="101.8" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >200</text><line x1="84.0" y1="69.7" x2="652.0" y2="69.7" stroke="#dde1e7" stroke-width="0.8"/><text x="76.0" y="73.2" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >250</text><line x1="84.0" y1="41.0" x2="652.0" y2="41.0" stroke="#dde1e7" stroke-width="0.8"/><text x="76.0" y="44.5" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >300</text><line x1="84.0" y1="150.0" x2="652.0" y2="150.0" stroke="#b3b8c0" stroke-width="1"/><line x1="84.0" y1="33.2" x2="652.0" y2="33.2" stroke="#b3b8c0" stroke-width="1" stroke-dasharray="2 3"/><polyline points="84.0,135.7 197.6,123.3 311.2,91.3 424.8,41.8 538.4,37.0 652.0,33.2" fill="none" stroke="#2b6cc4" stroke-width="2" stroke-linejoin="round"/><circle cx="84.0" cy="135.7" r="3.5" fill="#ffffff" stroke="#2b6cc4" stroke-width="1.5"/><text x="84.0" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="start" font-weight="400" >0.0</text><text x="84.0" y="183.0" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >1.0×</text><text x="89.0" y="125.7" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >135</text><circle cx="197.6" cy="123.3" r="3.5" fill="#ffffff" stroke="#2b6cc4" stroke-width="1.5"/><text x="197.6" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="middle" font-weight="400" >0.2</text><text x="197.6" y="183.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >1.2×</text><text x="197.6" y="113.3" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >156</text><circle cx="311.2" cy="91.3" r="3.5" fill="#ffffff" stroke="#2b6cc4" stroke-width="1.5"/><text x="311.2" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="middle" font-weight="400" >0.4</text><text x="311.2" y="183.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >1.4×</text><text x="311.2" y="81.3" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >212</text><circle cx="424.8" cy="41.8" r="4.5" fill="#2b6cc4" stroke="#2b6cc4" stroke-width="1.5"/><text x="424.8" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="middle" font-weight="400" >0.6</text><text x="424.8" y="183.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >1.6×</text><text x="424.8" y="31.8" font-size="10.5" fill="#2b6cc4" text-anchor="middle" font-weight="600" >299</text><circle cx="538.4" cy="37.0" r="3.5" fill="#ffffff" stroke="#2b6cc4" stroke-width="1.5"/><text x="538.4" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="middle" font-weight="400" >0.8</text><text x="538.4" y="183.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >1.8×</text><text x="538.4" y="54.0" font-size="10.5" fill="#686d75" text-anchor="middle" font-weight="400" >307</text><circle cx="652.0" cy="33.2" r="3.5" fill="#ffffff" stroke="#2b6cc4" stroke-width="1.5"/><text x="652.0" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="end" font-weight="400" >1.0</text><text x="652.0" y="183.0" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >2.0×</text><text x="652.0" y="50.2" font-size="10.5" fill="#686d75" text-anchor="end" font-weight="400" >313</text><text x="90.0" y="27.2" font-size="10.5" fill="#686d75" text-anchor="start" font-weight="400" >full guidance (f&nbsp;=&nbsp;1)</text><text x="0.0" y="167.0" font-size="10.5" fill="#2a2d33" text-anchor="start" font-weight="600" >Fraction f</text><text x="0.0" y="183.0" font-size="10.5" fill="#2a2d33" text-anchor="start" font-weight="600" >Cost</text><text x="0.0" y="0.0" font-size="11.5" fill="#2a2d33" text-anchor="middle" font-weight="600" transform="translate(11 84.0) rotate(-90)">Laplacian variance</text></svg></div>
+					<figcaption class="figure-caption"><b>Figure 10. Most of the gain comes from the last steps.</b> Sharpness against the fraction <i>f</i> of steps that are guided, with the cost of each setting. Paper Fig. 12, redrawn.</figcaption>
+				</figure>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Discussion</h3>
+				<p>A concept vector in h-space is only useful in the direction the decoder can follow. For low-level degradations that is toward the degradation, so the edit has to come from guidance rather than from the patch itself. Open questions include guidance schedules that adapt to signals such as attention entropy, flow-based and text-conditioned models, and setting η and <i>w</i> automatically.</p>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Limitations</h3>
+				<p>The main experiments use one 256&nbsp;×&nbsp;256 model and three degradations, and the church results are qualitative only. FID comes from 10,000 samples with 30 DDIM steps, which keeps the baseline FID fairly high, and the tables have no error bars. The hyperparameters were tuned by hand, and full guidance doubles the cost of sampling.</p>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">Resources</h3>
+				<ul class="note-points">
+					<li><a href="https://arxiv.org/abs/2605.31162">Paper</a> on arXiv, with the derivation of ρ and all hyperparameters</li>
+					<li><a href="https://github.com/dsgiitr/uncond-diffusion-enhancement">Code</a> on GitHub</li>
+					<li><a href="https://huggingface.co/google/ddpm-celebahq-256">Pretrained model</a> used for all CelebA-HQ experiments</li>
+				</ul>
+				<div class="table-wrap">
+					<table class="data-table">
+						<caption><b>Table 4.</b> Where each part of the paper lives in the code.</caption>
+						<thead>
+							<tr><th scope="col">Part</th><th scope="col">Folder</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>Degradations</td><td>transformations/</td></tr>
+							<tr><td>Concept vectors</td><td>extraction/</td></tr>
+							<tr><td>Patched and guided sampling</td><td>generation/</td></tr>
+							<tr><td>FID, edit measures and CLIP score</td><td>evaluation/</td></tr>
+							<tr><td>Residual ratio and attention entropy</td><td>analysis/</td></tr>
+							<tr><td>Separability across timesteps</td><td>timestep_analysis/</td></tr>
+							<tr><td>Semantic directions</td><td>semantic_analysis/</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="cite-label" id="bibtex">BibTeX</p>
+				<pre class="cite"><code>@misc{modi2026guidancelowlevelperceptualediting,
+  title         = {Guidance for Low-Level Perceptual Editing in
+                   Unconditional Diffusion Models},
+  author        = {Shreyansh Modi and Akshat Tomar and Aarush Aggarwal},
+  year          = {2026},
+  eprint        = {2605.31162},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2605.31162}
+}</code></pre>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">References</h3>
+				<ol class="refs">
+					<li id="ref-ahn2024">Ahn, D., Cho, H., Min, J., Jang, W., Kim, J., Kim, S. et al. (2024). <a href="https://arxiv.org/abs/2403.17377">Self-rectifying diffusion sampling with perturbed-attention guidance</a>. <i>ECCV</i>.</li>
+					<li id="ref-fisher1936">Fisher, R. A. (1936). <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02137.x">The use of multiple measurements in taxonomic problems</a>. <i>Annals of Eugenics</i>, 7(2), 179–188.</li>
+					<li id="ref-haas2024">Haas, R., Huberman-Spiegelglas, I., Mulayoff, R., Graßhof, S., Brandt, S. S. and Michaeli, T. (2024). <a href="https://arxiv.org/abs/2303.11073">Discovering interpretable directions in the semantic latent space of diffusion models</a>. <i>IEEE International Conference on Automatic Face and Gesture Recognition</i>.</li>
+					<li id="ref-ho2022">Ho, J. and Salimans, T. (2022). <a href="https://arxiv.org/abs/2207.12598">Classifier-free diffusion guidance</a>. <i>arXiv:2207.12598</i>.</li>
+					<li id="ref-hong2023">Hong, S., Lee, G., Jang, W. and Kim, S. (2023). <a href="https://arxiv.org/abs/2210.00939">Improving sample quality of diffusion models using self-attention guidance</a>. <i>ICCV</i>.</li>
+					<li id="ref-kwon2023">Kwon, M., Jeong, J. and Uh, Y. (2023). <a href="https://arxiv.org/abs/2210.10960">Diffusion models already have a semantic latent space</a>. <i>ICLR</i>.</li>
+					<li id="ref-liu2015">Liu, Z., Luo, P., Wang, X. and Tang, X. (2015). <a href="https://arxiv.org/abs/1411.7766">Deep learning face attributes in the wild</a>. <i>ICCV</i>.</li>
+					<li id="ref-radford2021">Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S. et al. (2021). <a href="https://arxiv.org/abs/2103.00020">Learning transferable visual models from natural language supervision</a>. <i>ICML</i>.</li>
+					<li id="ref-song2021">Song, J., Meng, C. and Ermon, S. (2021). <a href="https://arxiv.org/abs/2010.02502">Denoising diffusion implicit models</a>. <i>ICLR</i>.</li>
+				</ol>
+			</section>
+		</article>
+
+		<p class="note-back l-text"><a href="/publications/">← Back to publications</a></p>
+
+	</main>
+
+	<footer class="page">
+		<div id="footer-left">
+			<p class="footer-icons">
+				<a class="footer-icon" href="mailto:shreyansh_m@ee.iitr.ac.in" aria-label="Email" title="Email"><svg class="fa-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z" /></svg></a>
+				<a class="footer-icon" href="https://twitter.com/shrrynsh" aria-label="X (Twitter)" title="X (Twitter)"><svg class="fa-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" /></svg></a>
+				<a class="footer-icon" href="https://github.com/shrrynsh" aria-label="GitHub" title="GitHub"><svg class="fa-icon" viewBox="0 0 496 512" aria-hidden="true"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" /></svg></a>
+				<a class="footer-icon" href="https://linkedin.com/in/shreyanshmodi" aria-label="LinkedIn" title="LinkedIn"><svg class="fa-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" /></svg></a>
+				<a class="footer-icon" href="https://scholar.google.com/citations?user=EaR5WZQAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg class="fa-icon" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" d="M622.34 153.2L343.4 67.5c-15.2-4.67-31.6-4.67-46.79 0L17.66 153.2c-23.54 7.23-23.54 38.36 0 45.59l48.63 14.94c-10.67 13.19-17.23 29.28-17.88 46.9C38.78 266.15 32 276.11 32 288c0 10.78 5.68 19.85 13.86 25.65L20.33 428.53C18.11 438.52 25.71 448 35.94 448h56.11c10.24 0 17.84-9.48 15.62-19.47L82.14 313.65C90.32 307.85 96 298.78 96 288c0-11.57-6.47-21.25-15.66-26.87.76-15.02 8.44-28.3 20.69-36.72L296.6 284.5c9.06 2.78 26.44 6.25 46.79 0l278.95-85.7c23.55-7.24 23.55-38.36 0-45.6zM352.79 315.09c-28.53 8.76-52.84 3.92-65.59 0l-145.02-44.55L128 384c0 35.35 85.96 64 192 64s192-28.65 192-64l-14.18-113.47-145.03 44.56z" /></svg></a>
+				<a class="footer-icon" href="https://orcid.org/0009-0000-0264-6153" aria-label="ORCID" title="ORCID"><svg class="fa-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z" /></svg></a>
+			</p>
+			<p class="footer-copy">&copy; 2026 Shreyansh Modi</p>
+		</div>
+	</footer>
+</body>
+
+</html>
