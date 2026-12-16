@@ -262,6 +262,51 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 .note-back a { color: var(--text); }
 .note-back a:hover { color: var(--accent); text-decoration: none; }
 
+/* ── Project pages ──
+   Written like a short paper: Abstract, Background, Setup, Results,
+   Discussion. Uses the paper-note layout above and adds numbered figures
+   (inline SVG drawn in the site's colours), one results table and a
+   citation block. */
+.note-lede { margin-top: -0.15rem; font-size: var(--fs-base); line-height: 1.5; color: var(--muted); }
+.note-head .cover-authors { margin-top: 0.45rem; padding-top: 0; }
+.project-page > .note-section:first-child { margin-top: 0; }
+.project-page h4 { margin-top: var(--s3); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--title); }
+.project-page .note-label + h4 { margin-top: 0.3rem; }
+.project-page h4 + p { margin-top: 0.3rem; }
+.project-page .figure + p, .project-page .table-wrap + p, .project-page .figure + h4 { margin-top: var(--s3); }
+
+/* Figures use the full page column (wider than the text), keeping the
+   shared left edge; their captions stay at reading width. */
+.figure { width: min(50rem, calc(100vw - 4rem)); margin: var(--s3) 0 0; }
+.figure-body { overflow-x: auto; }
+.figure-body svg { display: block; width: 100%; height: auto; min-width: 36rem; font-family: var(--font); }
+.figure-caption { max-width: var(--measure); margin-top: 0.75rem; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
+.figure-caption b, .data-table caption b { font-weight: 600; color: var(--title); }
+
+.table-wrap { margin-top: var(--s3); overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.data-table caption { caption-side: top; padding-bottom: 0.6rem; font-size: var(--fs-sm); line-height: 1.55; text-align: left; color: var(--muted); }
+.data-table th, .data-table td { padding: 0.5rem 0 0.5rem 1rem; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
+.data-table th:first-child, .data-table td:first-child { padding-left: 0; }
+.data-table thead th { font-size: var(--fs-sm); font-weight: 500; color: var(--subtle); border-top: 1px solid var(--sep); border-bottom-color: var(--sep); }
+.data-table td { color: var(--text); }
+.data-table .num { text-align: right; white-space: nowrap; }
+.data-table .is-ref td { color: var(--muted); font-style: italic; }
+
+.note-caution { margin-top: var(--s2); font-size: var(--fs-sm); color: var(--muted); }
+.project-page .note-section > .note-caution { margin-top: var(--s2); }
+.cite-label { margin-top: var(--s3); font-size: var(--fs-base); font-weight: 600; color: var(--title); }
+.cite {
+	margin: 0.5rem 0 0;
+	padding: 0.15rem 0 0.15rem 1rem;
+	overflow-x: auto;
+	border-left: 2px solid var(--rule);
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	font-size: var(--fs-xs);
+	line-height: 1.6;
+	color: var(--title);
+}
+
 /* ── Know Me: a short list ── */
 .know-panel { max-width: var(--measure); border-top: 1px solid var(--rule); }
 .know-row { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--rule); color: var(--text); }
@@ -364,6 +409,7 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 }
 @media (max-width: 768px) {
 	:root { --fs-prose: 1.05rem; --fs-sub: 1.1rem; }
+	.figure { width: 100%; }
 	#intro .socials { font-size: var(--fs-md); }
 	#intro .socials li:not(:last-child)::after { margin: 0 0.4rem; }
 	.intro-text { margin-top: var(--s4); }
