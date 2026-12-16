@@ -1,6 +1,10 @@
 <!-- Template for a project page. Copy to projects/<slug>/index.html, fill the [[...]] slots,
      put images in assets/img/projects/<slug>/, and link the entry on projects/index.html and index.html.
-     Example: projects/ultrabreak/. Lives in _templates/, which Jekyll does not publish. -->
+     Citations: write (<a href="#ref-key">Author et&nbsp;al., Year</a>) in the text and give each
+     reference an id="ref-key" in the References list. Keep other links in the prose to a minimum;
+     code and data links go under Resources.
+     Examples: projects/ultrabreak/, projects/counterfactual-grounding/. Lives in _templates/,
+     which Jekyll does not publish. -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,7 +26,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
-	<link rel="stylesheet" href="/assets/css/site.css?v=2026-12-16w" />
+	<link rel="stylesheet" href="/assets/css/site.css?v=2026-12-16y" />
 </head>
 
 <body>
@@ -115,6 +119,13 @@
 				<ul class="note-points">
 					<li><a href="[[REPO_URL]]">Code and results</a></li>
 				</ul>
+			</section>
+
+			<section class="note-section">
+				<h3 class="note-label">References</h3>
+				<ol class="refs">
+					<li id="ref-[[key]]">[[Surname, A., Surname, B. and Surname, C.]] ([[Year]]). <a href="[[PAPER_URL]]">[[Title in sentence case]]</a>. <i>[[Venue]]</i>.</li>
+				</ol>
 			</section>
 
 		</article>

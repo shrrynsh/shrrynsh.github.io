@@ -144,13 +144,14 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 .intro-text { max-width: 44rem; margin-top: 2.25rem; line-height: var(--lh-prose); }
 .intro-text p + p { margin-top: 0.9rem; }
 .intro-text b { color: var(--title); font-weight: 600; }
-/* Faint underline so links in running text don't rely on colour alone. */
-.intro-text a, .cv-list p a {
+/* Faint underline so links in running text don't rely on colour alone.
+   Shared by the home intro, the CV list and project-page prose. */
+.intro-text a, .cv-list p a, .project-page p a, .project-page figcaption a {
 	text-decoration: underline;
 	text-decoration-color: #c4d4ec;
 	text-underline-offset: 0.18em;
 }
-.intro-text a:hover, .cv-list p a:hover { text-decoration-color: currentColor; }
+.intro-text a:hover, .cv-list p a:hover, .project-page p a:hover, .project-page figcaption a:hover { text-decoration-color: currentColor; }
 
 .home-hr { margin: var(--section) 0; border: 0; border-top: 1px solid var(--rule); }
 
@@ -295,7 +296,19 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 
 .note-caution { margin-top: var(--s2); font-size: var(--fs-sm); color: var(--muted); }
 .project-page .note-section > .note-caution { margin-top: var(--s2); }
+/* Display equations sit on their own line, centred in the text column. */
+.project-page .note-section .equation { margin-top: 0.9rem; text-align: center; color: var(--title); }
+.project-page .note-section .equation + p { margin-top: 0.9rem; }
+.project-page .figure + .equation { margin-top: var(--s3); }
+
 .cite-label { margin-top: var(--s3); font-size: var(--fs-base); font-weight: 600; color: var(--title); }
+/* References: hanging indent; in-text citations link to #ref-… and the
+   cited entry is picked out when it is the jump target. */
+.refs { padding-left: 0; list-style: none; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
+.refs li { padding-left: 1.25rem; text-indent: -1.25rem; scroll-margin-top: 1.5rem; }
+.refs li + li { margin-top: 0.5rem; }
+.refs li:target { color: var(--title); }
+.refs li:target::before { content: ""; display: inline-block; width: 0.25rem; height: 0.25rem; margin: 0 0.5rem 0.15em -0.75rem; border-radius: 50%; background: var(--accent); }
 .cite {
 	margin: 0.5rem 0 0;
 	padding: 0.15rem 0 0.15rem 1rem;
