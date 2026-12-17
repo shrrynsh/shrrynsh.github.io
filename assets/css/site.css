@@ -113,8 +113,8 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
    solid silver turns to silver glass and a soft shadow appears below
    (assets/js/site.js adds .is-scrolled). The current section is marked by an
    ink line on the band's lower edge; hovering a link grows a grey line in the
-   same place. On phones the bar also slides away on the way down and returns
-   on any scroll up. */
+   same place. On phones the links fold into a menu (see the end of the
+   Responsive section). */
 html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 #masthead {
 	position: sticky;
@@ -122,11 +122,9 @@ html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 	z-index: 20;
 	background: var(--bar);
 	box-shadow: inset 0 -1px 0 rgba(17, 17, 17, 0.07), 0 10px 24px -18px transparent;
-	transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease, box-shadow 0.3s ease,
-		-webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease;
+	transition: background-color 0.3s ease, box-shadow 0.3s ease, -webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease;
 }
 #masthead.is-scrolled { box-shadow: inset 0 -1px 0 rgba(17, 17, 17, 0.09), 0 10px 24px -18px rgba(17, 17, 17, 0.35); }
-#masthead.is-hidden { transform: translateY(calc(-100% - 1.5rem)); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
 	/* Glass: translucent silver over a blur with boosted colour, so figures
 	   and lines of text show through as soft shapes. */
@@ -240,7 +238,8 @@ html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 .feature-more span { display: none; }
 .feature-text { max-width: var(--measure); margin: 0.35rem 0 var(--s3); font-size: var(--fs-base); color: var(--muted); }
 
-/* ── Publications: one row per paper ── */
+/* ── Publications and projects: one row per entry ──
+   A framed 2:1 thumbnail on the left, the text on the right. */
 .cover-wrapper { display: grid; gap: var(--s4); }
 .cover {
 	display: grid;
@@ -257,6 +256,7 @@ html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 	background: #ffffff;
 }
 .cover-inner { display: flex; flex-direction: column; gap: 0.45rem; }
+.cover-image:empty { min-height: 1px; } /* a project with no image keeps its text in the text column */
 .cover-title {
 	font-size: var(--fs-title);
 	font-weight: 600;
@@ -270,6 +270,7 @@ html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 .cover-subtitle { padding-top: 0.15rem; font-size: var(--fs-md); line-height: 1.45; color: var(--text); }
 .cover-authors { padding-top: 0.3rem; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); }
 .cover-authors b { color: var(--title); font-weight: 600; }
+.cover-meta { padding-top: 0.3rem; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); } /* projects: dates and topics */
 .cover-venue { font-size: var(--fs-sm); font-style: italic; color: var(--subtle); }
 .cover-venue a { color: inherit; }
 
@@ -279,16 +280,7 @@ html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 .pub-misc a + a::before { content: "/"; display: inline-block; margin: 0 0.5rem; color: var(--sep); }
 .pub-misc a .fa-icon { display: none; }
 
-/* ── Projects: plain entries in two columns ── */
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) 2.5rem; }
-.project { display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; }
-.project-title { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--title); }
-.project-title a { color: inherit; }
-.project-title a:hover { color: var(--accent); text-decoration: none; }
-.project-subtitle { padding-top: 0.3rem; font-size: var(--fs-md); line-height: 1.5; color: var(--text); }
-.project-venue { padding-bottom: 0.3rem; font-size: var(--fs-sm); color: var(--muted); }
-.project > div:last-child .project-venue:last-child { padding-bottom: 0; }
-.cv-award { padding-bottom: 0.2rem; font-size: var(--fs-sm); font-weight: 600; color: #a04a08; }
+.cv-award { padding-top: 0.3rem; font-size: var(--fs-sm); font-weight: 600; color: #a04a08; }
 
 /* ── Writing: reading list ── */
 .reading-topic { margin-bottom: 0.1rem; font-size: var(--fs-sub); font-weight: 600; color: var(--accent); }
@@ -448,12 +440,12 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 	#intro .socials { font-size: var(--fs-md); }
 	#intro .socials li:not(:last-child)::after { margin: 0 0.4rem; }
 	.intro-text { margin-top: var(--s4); }
-	.project-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 	#masthead nav { gap: 0 1.4rem; }
 }
 @media (max-width: 600px) {
-	/* Phones: the name on one line, the five links spread across the next.
-	   Below about 350px the row scrolls sideways instead of wrapping. */
+	/* Phones without scripts: the name on one line, the five links spread
+	   across the next. Below about 350px the row scrolls sideways instead of
+	   wrapping. With scripts the links fold into a menu (below). */
 	html { scroll-padding-top: 6rem; }
 	.masthead-inner { flex-direction: column; align-items: stretch; }
 	#masthead h1, .masthead-name { padding: 0.8rem 0 0; font-size: 1.05rem; }
@@ -463,6 +455,7 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 	.cv-list--xp li { display: block; }
 	.cv-list--xp .cv-date { display: block; padding-top: 0; margin-bottom: 0.3rem; }
 	.cover { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
+	.cover-image:empty { display: none; }
 	.cover-wrapper { gap: var(--s4); }
 }
 
@@ -470,7 +463,61 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 	#masthead nav { gap: 0 0.55rem; font-size: 0.82rem; }
 }
 
+/* Phones: one row in the bar, the name and a Menu button. The button opens
+   a silver sheet under the bar with the five links stacked as full-width
+   rows, the current one underlined in ink like the desktop tab line. Tapping
+   outside, Escape or the button (now "Close") shuts it. */
+.menu-toggle { display: none; }
+@media (max-width: 600px) and (scripting: enabled) {
+	html { scroll-padding-top: 4.25rem; }
+	.masthead-inner { flex-direction: row; align-items: stretch; }
+	#masthead h1, .masthead-name { padding: 0.85rem 0; }
+	.menu-toggle {
+		display: flex;
+		align-items: center;
+		margin: 0 -0.75rem 0 0;
+		padding: 0 0.75rem;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-size: var(--fs-md);
+		color: var(--title);
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.menu-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+	#masthead nav {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		justify-content: flex-start;
+		gap: 0;
+		padding: 0 1.25rem 0.4rem;
+		overflow: visible;
+		font-size: 1.05rem;
+		background: var(--bar);
+		box-shadow: 0 18px 28px -20px rgba(17, 17, 17, 0.4);
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(-0.4rem);
+		transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+	}
+	#masthead.menu-open nav { visibility: visible; opacity: 1; transform: none; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s; }
+	#masthead nav > a { padding: 0.8rem 0; -webkit-tap-highlight-color: transparent; }
+	#masthead nav > a + a { border-top: 1px solid rgba(17, 17, 17, 0.07); }
+	#masthead nav > a::after { display: none; }
+	#masthead nav > a[aria-current="page"] {
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--ink);
+		text-underline-offset: 0.45em;
+	}
+	/* Bar and sheet read as one solid silver surface while the menu is open. */
+	#masthead.menu-open, #masthead.menu-open.is-scrolled { background: var(--bar); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { transition: none !important; animation: none !important; }
-	#masthead.is-hidden { transform: none; }
 }

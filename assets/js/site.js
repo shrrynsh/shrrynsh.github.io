@@ -1,31 +1,36 @@
 /* Top bar: once the page has scrolled, it turns to silver glass (see
-   #masthead.is-scrolled in site.css). On phones, where it takes more of the
-   screen, it also slides out of view while the page is read downwards and
-   comes back on any scroll up. */
+   #masthead.is-scrolled in site.css). On phones its links fold into a menu
+   that the Menu button opens and closes. */
 (function () {
 	var bar = document.getElementById("masthead");
 	if (!bar) return;
-	var lastY = window.scrollY;
 	var queued = false;
-	var phone = window.matchMedia("(max-width: 600px)");
 
 	function update() {
-		var y = window.scrollY;
-		bar.classList.toggle("is-scrolled", y > 4);
-		if (Math.abs(y - lastY) > 6) {
-			var down = y > lastY;
-			var past = y > bar.offsetHeight * 2;
-			bar.classList.toggle("is-hidden", phone.matches && down && past && !bar.contains(document.activeElement));
-			lastY = y;
-		}
+		bar.classList.toggle("is-scrolled", window.scrollY > 4);
 		queued = false;
 	}
-
 	window.addEventListener("scroll", function () {
 		if (!queued) { queued = true; window.requestAnimationFrame(update); }
 	}, { passive: true });
-	bar.addEventListener("focusin", function () { bar.classList.remove("is-hidden"); });
 	update();
+
+	var button = bar.querySelector(".menu-toggle");
+	if (!button) return;
+	function setOpen(open) {
+		bar.classList.toggle("menu-open", open);
+		button.setAttribute("aria-expanded", open ? "true" : "false");
+		button.textContent = open ? "Close" : "Menu";
+	}
+	button.addEventListener("click", function () { setOpen(!bar.classList.contains("menu-open")); });
+	document.addEventListener("click", function (e) {
+		if (bar.classList.contains("menu-open") && !bar.contains(e.target)) setOpen(false);
+	});
+	document.addEventListener("keydown", function (e) {
+		if (e.key === "Escape" && bar.classList.contains("menu-open")) { setOpen(false); button.focus(); }
+	});
+	window.matchMedia("(max-width: 600px)").addEventListener("change", function () { setOpen(false); });
+	window.addEventListener("pageshow", function () { setOpen(false); }); /* coming back to a cached page */
 })();
 
 /* Edges: when the page bounces past its top or bottom (macOS, iOS), the gap

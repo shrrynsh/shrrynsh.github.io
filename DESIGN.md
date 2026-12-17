@@ -26,7 +26,7 @@ Contents: 1 Principles · 2 Colour · 3 Typography · 4 Spacing · 5 Layout · 6
 5. **No decoration.** No cards, boxes, pills, badges, tags, shadows, gradients, rounded corners, emoji or
    decorative icons. Nothing moves on its own. Hover changes colour (in the top bar it also draws a line
    under the link). The top bar keeps its place and shape while you read: it only turns to glass once the
-   page moves under it (and on phones slides away and back in answer to scrolling).
+   page moves under it. On phones its links fold into a menu that opens only when tapped.
 6. **Content does the work.** Detail pages read like a short paper: flowing prose, numbered figures drawn
    like paper figures, and real tables.
 7. **Check desktop and phone.** Every change is looked at around 1440 px and 390 px wide before it ships.
@@ -145,7 +145,7 @@ Use real typographic characters: ’ “ ” – — − × ′ …
 - En dash with spaces for date ranges: `Jun 2026 – Aug 2026`, `Aug – Oct 2025`.
 - `&nbsp;` in `et&nbsp;al.`, `IIT&nbsp;Roorkee` and around `=`, `<` and `>` in equations.
 - A middle dot `·` joins parts of a `<title>` (`Projects · Shreyansh Modi`) and date and topic in
-  `.project-venue`. Rows of links use slashes, which CSS draws; don't type them.
+  a project's `.cover-meta` line. Rows of links use slashes, which CSS draws; don't type them.
 - Spelling is British: colour, behaviour, optimise, organisation, randomised.
 
 ---
@@ -202,8 +202,8 @@ each figure and table is **centred at its own width** with its caption spanning 
 
 | Width | What changes |
 |---|---|
-| ≤768 px | Gutters 1.25rem; root 15.5 px; smaller prose and subtitle sizes; the project grid becomes one column; figures fill the column |
-| ≤600 px | The top bar becomes two rows: the name, then the five links spread across the width (smaller still at ≤350 px); publication rows stack with the thumbnail on top; experience rows put the date above the entry |
+| ≤768 px | Gutters 1.25rem; root 15.5 px; smaller prose and subtitle sizes; figures fill the column |
+| ≤600 px | The top bar becomes one row, the name and a Menu button that opens the links as a sheet (without scripts: two rows, the name above the five links); publication rows stack with the thumbnail on top; experience rows put the date above the entry |
 
 SVG figures keep a minimum width of 36rem and scroll sideways on phones rather than shrinking their
 text.
@@ -269,22 +269,27 @@ The stylesheet's `?v=` value must be identical on every page (see §16).
   through as soft shapes. Rejected along the way (December 2026): a dark band turning to dark glass (the
   glass was hard to see), blue tints (mist, cobalt), and a band that lifted into a floating rounded pane
   ("looks off while reading").
-- **On phones** (≤600 px), where it takes more of the screen, it also slides out of view while the page is
-  read downwards and comes back on any scroll up, or when a link in it gets keyboard focus. With reduced
-  motion requested it never hides.
+- **On phones** (≤600 px) the bar is one row: the name on the left and a **Menu** button on the right
+  (`--fs-md`, `--title`, a full-height tap target). Tapping it opens a solid silver sheet under the bar
+  with the five links stacked as full-width rows (1.05rem, about 50px tall, hairlines between them,
+  `--subtle`), the current one in `--ink` with a 2px `--ink` underline like the desktop tab line. While
+  open, the button reads **Close**, the bar turns solid so bar and sheet are one surface, and the sheet
+  fades in 0.18s from slightly above. Tapping outside, Escape (focus returns to the button) or Close shuts
+  it; it also shuts on returning to a cached page. The bar does not hide on scroll. The menu layout sits
+  behind `@media (max-width: 600px) and (scripting: enabled)`, so with scripts off phones get two rows:
+  the name, then the five links spread across the width (smaller still at ≤350 px). Rejected
+  (December 2026): the two-row bar with scripts on ("cluttered on phone").
 - **Edges:** when the page bounces past its top or bottom (macOS, iOS), the canvas shows `--bar` in the
   upper half of the page and `--night` in the lower half (`html.near-end`, set by `site.js`), so the gap
   above the bar is silver and the gap below the footer is dark. The body is at least one screen tall
   (`display: flex`, `main` grows), so on short pages the footer still meets the bottom of the window.
   `html { scroll-padding-top }` makes anchor links land below the bar.
-- **Sizes:** the name is 1.1rem/600 (1.05rem on phones), the links `--fs-md` (0.88rem on phones); the
-  band is about 3.4rem tall on desktop and 4.8rem on phones.
+- **Sizes:** the name is 1.1rem/600 (1.05rem on phones), the links `--fs-md`; the band is about 3.4rem
+  tall on desktop and 3.25rem (52px) on phones.
 - The name sits on the left in `--ink`, the links on the right in `--subtle`.
 - The current section is marked by a 2px `--ink` line on the band's lower edge, like a tab, with the link
   in `--ink` at weight 500. Hovering a link turns it `--ink` and grows a `--sep` line in the same place
   from left to right (in answer to the pointer only).
-- On phones (≤600 px) the name sits on its own line and the five links spread evenly across the row
-  below it, so all of them stay visible without wrapping.
 - On inner pages the name is the page's `<h1>`. On the homepage it is a `<p class="masthead-name">`,
   because the large name in the intro is the `<h1>` there.
 - The nav has **five links, always in this order:** CV (`/shreyansh_modi_resume.pdf`), Publications,
@@ -292,6 +297,12 @@ The stylesheet's `?v=` value must be identical on every page (see §16).
 - The current section gets `aria-current="page"`, which CSS draws as the line described above. Detail pages
   mark their parent section: a project page marks Projects, a paper page Publications, a note Writing.
 - Each link keeps its inline Font Awesome SVG, which CSS hides.
+- The Menu button sits between the name and the nav, and the nav carries `id="site-nav"`:
+
+  ```html
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" aria-label="Primary">
+  ```
 
 ### Main
 
@@ -362,15 +373,45 @@ Every paper is one row (`.cover`): the thumbnail on the left, the text on the ri
 - Authors are initials and surname, with your own name in `<b>`.
 - The thumbnail is shown at 2:1 with `object-fit: contain` on white, inside a `--rule` border.
 
-### Projects (`/projects/`)
+### Projects (`/projects/` and the homepage's Selected Projects)
 
-A two-column grid (`.project-grid`) of `li.project` entries:
+Projects use the same row as publications (`ul.cover-wrapper`, `li.cover`): a 2:1 thumbnail on the left,
+the text on the right, stacked with the thumbnail on top on phones.
 
-- the title (links to the project page);
-- a one or two sentence subtitle;
-- `.project-venue`: `Jun 2026 – Aug 2026 · Topic, topic`;
-- an optional `.cv-award` line;
-- a `.pub-misc` link row.
+```html
+<li class="cover">
+	<div class="cover-image"><a href="[[project page or repo]]"><img src="/assets/img/projects/[[slug]]/thumb.webp" width="880" height="440" loading="lazy" alt="[[what the thumbnail shows]]" /></a></div>
+	<div class="cover-inner">
+		<div class="cover-top">
+			<h3 class="cover-title"><a href="[[project page or repo]]">[[Title]]</a></h3>
+			<p class="cover-subtitle">[[The goal, in one or two sentences]]</p>
+			<p class="cv-award">[[Optional: 4th place · Event]]</p>
+			<p class="cover-meta">Jun 2026 – Aug 2026 · Topic, topic</p>
+		</div>
+		<div class="cover-links">
+			<p class="pub-misc"><a href="[[project page]]">Project Page</a> <a href="[[repo]]">Code</a></p>
+		</div>
+	</div>
+</li>
+```
+
+- The title and thumbnail link to the project page if there is one, otherwise to the repo. A project with
+  no link has a plain title and an unlinked thumbnail, and no link row.
+- **Thumbnails** are 880 × 440 WebP files at `assets/img/projects/<slug>/thumb.webp`. Use the project's own
+  images where it has them, chosen to show the main point: two images side by side split by a 4px white
+  gap (UltraBreak: the released image and what the model sees in training; counterfactual grounding: a
+  photo and its counterfactual edit), or a 4 × 2 grid of the project's own outputs (Diffusion Models Beat
+  GANs). An app is shown by a crop of its own screenshot, cut below the browser bar and tight to the
+  main panel so its text stays readable (InVisionDX). A phone app's portrait screenshot is too narrow
+  for 2:1: crop out its canvas and centre it at about 92% of the height on the app's own background
+  colour (Adobe Photo Editor: the drawing's white canvas on the app's `#f7f7f7` workspace). A project whose only output is numbers is
+  shown by its real results drawn as a plot in the style of §8: dots on a shared axis, the
+  headline result in `--accent` and the rest in grey, values in text ink, drawn at 440 × 220 and
+  rendered at 2× (HireSense: three resumes scored against one job description).
+- **Never draw a made-up diagram as a thumbnail.** Schematic boxes and arrows look like clip-art beside
+  real images, and were rejected. A project with nothing real to show has no image: keep an empty
+  `<div class="cover-image"></div>` so its text stays in the text column on desktop (on phones the
+  empty div is hidden). Ask the owner for a screenshot first.
 
 ### Experience (`/experience/`)
 
