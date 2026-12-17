@@ -24,7 +24,9 @@ Contents: 1 Principles · 2 Colour · 3 Typography · 4 Spacing · 5 Layout · 6
    Nothing hangs in the margin.
 4. **Plain text links.** Links are blue text. Rows of links are separated by slashes.
 5. **No decoration.** No cards, boxes, pills, badges, tags, shadows, gradients, rounded corners, emoji or
-   decorative icons. Nothing moves on its own; hover only changes colour.
+   decorative icons. Nothing moves on its own. Hover changes colour (in the top bar it also draws a line
+   under the link). The top bar keeps its place and shape while you read: it only turns to glass once the
+   page moves under it (and on phones slides away and back in answer to scrolling).
 6. **Content does the work.** Detail pages read like a short paper: flowing prose, numbered figures drawn
    like paper figures, and real tables.
 7. **Check desktop and phone.** Every change is looked at around 1440 px and 390 px wide before it ships.
@@ -39,22 +41,27 @@ write a hex value in a new rule.
 | Token | Value | Used for |
 |---|---|---|
 | `--bg` | `#f6f7f9` | Page background |
-| `--ink` | `#111111` | Headings, the name, the current nav item |
+| `--ink` | `#111111` | Headings, the name in the intro |
 | `--text` | `#414141` | Body text |
 | `--title` | `#2a2d33` | Item titles, bold names, caption lead-ins, SVG ink |
-| `--subtle` | `#4a4f57` | Venues, organisations, nav links, table headers |
+| `--subtle` | `#4a4f57` | Venues, organisations, table headers |
 | `--muted` | `#686d75` | Secondary text: authors, dates, captions, intros (5.2:1 on `--bg`) |
 | `--accent` | `#2b6cc4` | Links, the accent word of headings, note labels, "ours" in figures |
 | `--accent-deep` | `#00449e` | Link hover |
 | `--sep` | `#b3b8c0` | Slash separators, table header rules |
-| `--rule` | `#dde1e7` | Hairlines: masthead border, list dividers, table rows, image borders |
-| `--night` | `#1e1e24` | Footer band |
+| `--rule` | `#dde1e7` | Hairlines: list dividers, table rows, image borders |
+| `--bar` | `#ececef` | The top bar: a neutral silver one step darker than the page |
+| `--bar-glass` | `rgba(234, 235, 238, 0.72)` | The top bar once the page has scrolled under it |
+| `--night` | `#1e1e24` | The footer band |
+| `--night-text` | `#b4b8bf` | Secondary text on `--night` (8:1) |
 
 Fixed values that are part of the system (already in `site.css`; don't add more):
 
 - Award line (`.cv-award`): `#a04a08`.
 - Underline under links in prose: `#c4d4ec`. Hover underline elsewhere: `#aab4c3`.
-- Footer text: `#e6e6e6`; icons `#c9ccd2` (hover `#ffffff`); copyright `#b4b8bf`.
+- Top bar edges: hairline `rgba(17, 17, 17, 0.07)` (`0.09` once scrolled); the shadow below it once
+  scrolled, `0 10px 24px -18px rgba(17, 17, 17, 0.35)`.
+- On `--night`: footer text `#e6e6e6`; footer icons `#c9ccd2`, `#ffffff` on hover.
 - Thumbnail background: `#ffffff`.
 - Extra SVG greys, used only inside figures: `#d5d9df` (light strokes), `#9aa1ab` (minor marks) and
   `#eef1f5` (a shaded plane or region).
@@ -147,7 +154,7 @@ Use real typographic characters: ’ “ ” – — − × ′ …
 
 | Token | Value | Typical use |
 |---|---|---|
-| `--s1` | 0.5rem | Small gaps: masthead row gap |
+| `--s1` | 0.5rem | Small gaps |
 | `--s2` | 1rem | Gaps inside an item; breadcrumb to title; footer lines |
 | `--s3` | 1.5rem | Before figures, tables and h4 subheads; gap below section intros |
 | `--s4` | 2rem | Between publication rows and project entries; between note sections |
@@ -196,7 +203,7 @@ each figure and table is **centred at its own width** with its caption spanning 
 | Width | What changes |
 |---|---|
 | ≤768 px | Gutters 1.25rem; root 15.5 px; smaller prose and subtitle sizes; the project grid becomes one column; figures fill the column |
-| ≤600 px | The nav becomes a three-column grid (CV / Publications / Projects, then Experience / Writing); publication rows stack with the thumbnail on top; experience rows put the date above the entry |
+| ≤600 px | The top bar becomes two rows: the name, then the five links spread across the width (smaller still at ≤350 px); publication rows stack with the thumbnail on top; experience rows put the date above the entry |
 
 SVG figures keep a minimum width of 36rem and scroll sideways on phones rather than shrinking their
 text.
@@ -231,7 +238,11 @@ don't retype them.
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
 <link rel="stylesheet" href="/assets/css/site.css?v=YYYY-MM-DDx" />
+<script src="/assets/js/site.js?v=YYYY-MM-DDx" defer></script>
 ```
+
+`assets/js/site.js` is the site's only script; it runs the top bar (below). It shares the stylesheet's
+version string.
 
 Titles follow one pattern:
 
@@ -250,12 +261,35 @@ The stylesheet's `?v=` value must be identical on every page (see §16).
 
 ### Top bar (`#masthead`)
 
-- The name sits on the left and the section links on the right.
+- **A silver band** (`--bar`, `#ececef`): neutral, one step darker than the page, with a hairline on its
+  lower edge. No blue anywhere in the bar.
+- **While scrolling it stays put and keeps its shape.** Once the page has moved (`.is-scrolled`, set by
+  `assets/js/site.js` past 4px), the solid silver fades into silver glass: `--bar-glass` over
+  `blur(10px) saturate(180%)`, with a soft shadow below. Figures and lines of text passing under it show
+  through as soft shapes. Rejected along the way (December 2026): a dark band turning to dark glass (the
+  glass was hard to see), blue tints (mist, cobalt), and a band that lifted into a floating rounded pane
+  ("looks off while reading").
+- **On phones** (≤600 px), where it takes more of the screen, it also slides out of view while the page is
+  read downwards and comes back on any scroll up, or when a link in it gets keyboard focus. With reduced
+  motion requested it never hides.
+- **Edges:** when the page bounces past its top or bottom (macOS, iOS), the canvas shows `--bar` in the
+  upper half of the page and `--night` in the lower half (`html.near-end`, set by `site.js`), so the gap
+  above the bar is silver and the gap below the footer is dark. The body is at least one screen tall
+  (`display: flex`, `main` grows), so on short pages the footer still meets the bottom of the window.
+  `html { scroll-padding-top }` makes anchor links land below the bar.
+- **Sizes:** the name is 1.1rem/600 (1.05rem on phones), the links `--fs-md` (0.88rem on phones); the
+  band is about 3.4rem tall on desktop and 4.8rem on phones.
+- The name sits on the left in `--ink`, the links on the right in `--subtle`.
+- The current section is marked by a 2px `--ink` line on the band's lower edge, like a tab, with the link
+  in `--ink` at weight 500. Hovering a link turns it `--ink` and grows a `--sep` line in the same place
+  from left to right (in answer to the pointer only).
+- On phones (≤600 px) the name sits on its own line and the five links spread evenly across the row
+  below it, so all of them stay visible without wrapping.
 - On inner pages the name is the page's `<h1>`. On the homepage it is a `<p class="masthead-name">`,
   because the large name in the intro is the `<h1>` there.
 - The nav has **five links, always in this order:** CV (`/shreyansh_modi_resume.pdf`), Publications,
   Projects, Experience, Writing.
-- The current section gets `aria-current="page"`, which CSS shows as ink with a blue underline. Detail pages
+- The current section gets `aria-current="page"`, which CSS draws as the line described above. Detail pages
   mark their parent section: a project page marks Projects, a paper page Publications, a note Writing.
 - Each link keeps its inline Font Awesome SVG, which CSS hides.
 
@@ -741,11 +775,13 @@ These were tried and rejected. Don't bring them back unless explicitly asked.
 
 ### After changing `site.css`
 
-Bump the cache-busting version on every page in one go, so no page keeps the old stylesheet:
+Bump the cache-busting version on every page in one go, so no page keeps the old stylesheet. Two files
+(`404.html`, `_layouts/redirect.html`) write the link through Jekyll as
+`{{ '/assets/css/site.css' | relative_url }}?v=…`, so replace the version string itself, not the whole URL:
 
 ```sh
-git grep -l 'site.css?v=OLD' | xargs sed -i '' 's/site.css?v=OLD/site.css?v=NEW/g'
-git grep -h -o 'site.css?v=[^"]*' | sort | uniq -c   # must print a single line
+git grep -l 'v=OLD' -- '*.html' | xargs sed -i '' 's/v=OLD/v=NEW/g'
+git grep -h -o 'site.css[^"]*v=[0-9a-z-]*' -- '*.html' | sed 's/.*v=//' | sort | uniq -c   # must print one line
 ```
 
 Versions follow the form `YYYY-MM-DD` plus a letter for repeat changes on the same day (`2026-12-17a`).

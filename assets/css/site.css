@@ -4,9 +4,11 @@
    left edge is shared by every section. Every page has the same top bar;
    the homepage opens with the name in large type, publications are rows (thumbnail left, text right), and links are plain
    blue text. All sizes come from the type scale and greys in :root.
-   No boxes, no badges, no decorative motion: hover only changes colour.
+   No boxes, no badges, no decorative motion: hover changes colour, and in
+   the top bar draws a line under the link.
 
-   Palette: cool off-white, grey ink, one blue accent, dark footer band.
+   Palette: cool off-white, grey ink, one blue accent, a silver top bar and
+   a dark footer band.
    Type: IBM Plex Sans throughout. */
 
 /* ── Tokens ── */
@@ -21,7 +23,10 @@
 	--subtle: #4a4f57;   /* venues, organisations */
 	--sep: #b3b8c0;      /* slash separators */
 	--rule: #dde1e7;
-	--night: #1e1e24;
+	--bar: #ececef;        /* top bar, one step darker than --bg */
+	--bar-glass: rgba(234, 235, 238, 0.72); /* the top bar once the page moves under it */
+	--night: #1e1e24;      /* footer */
+	--night-text: #b4b8bf; /* secondary text on --night, 8:1 */
 
 	/* One type scale, used on every page. */
 	--fs-xs: 0.8rem;       /* figure captions, table notes */
@@ -56,7 +61,16 @@ html {
 	-webkit-text-size-adjust: 100%;
 }
 @media (max-width: 768px) { html { font-size: 15.5px; } }
-body { background: var(--bg); color: var(--text); }
+/* The canvas behind the page shows when it bounces past its top or bottom
+   (macOS, iOS). It takes the top bar's silver in the upper half of the page
+   and the footer's dark in the lower half (html.near-end, set by
+   assets/js/site.js), so neither edge flashes a different colour. The body is
+   at least one screen tall, so on short pages the footer still meets the
+   bottom edge. */
+html { background: var(--bar); }
+html.near-end { background: var(--night); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text); }
+body > main { flex: 1 0 auto; }
 
 h1, h2, h3, h4, p, ul, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -93,30 +107,79 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 	}
 }
 
-/* ── Top bar on inner pages ── */
-#masthead { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+/* ── Top bar ──
+   A silver band, one step darker than the page, on every page. It keeps its
+   place and its shape while you read: once the page moves under it, the
+   solid silver turns to silver glass and a soft shadow appears below
+   (assets/js/site.js adds .is-scrolled). The current section is marked by an
+   ink line on the band's lower edge; hovering a link grows a grey line in the
+   same place. On phones the bar also slides away on the way down and returns
+   on any scroll up. */
+html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
+#masthead {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--bar);
+	box-shadow: inset 0 -1px 0 rgba(17, 17, 17, 0.07), 0 10px 24px -18px transparent;
+	transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease, box-shadow 0.3s ease,
+		-webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease;
+}
+#masthead.is-scrolled { box-shadow: inset 0 -1px 0 rgba(17, 17, 17, 0.09), 0 10px 24px -18px rgba(17, 17, 17, 0.35); }
+#masthead.is-hidden { transform: translateY(calc(-100% - 1.5rem)); }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	/* Glass: translucent silver over a blur with boosted colour, so figures
+	   and lines of text show through as soft shapes. */
+	#masthead { -webkit-backdrop-filter: blur(0px) saturate(100%); backdrop-filter: blur(0px) saturate(100%); }
+	#masthead.is-scrolled {
+		background: var(--bar-glass);
+		-webkit-backdrop-filter: blur(10px) saturate(180%);
+		backdrop-filter: blur(10px) saturate(180%);
+	}
+}
 .masthead-inner {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
+	align-items: stretch;
 	justify-content: space-between;
-	gap: var(--s1) var(--s3);
+	column-gap: var(--s3);
 }
-#masthead h1, .masthead-name { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
-#masthead h1 > a, .masthead-name > a { color: var(--ink); }
-#masthead h1 > a:hover, .masthead-name > a:hover { color: var(--ink); text-decoration: none; }
-#masthead nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font-size: var(--fs-md); }
-#masthead nav > a { color: var(--subtle); white-space: nowrap; }
+#masthead h1, .masthead-name {
+	display: flex;
+	align-items: center;
+	padding: 1.05rem 0;
+	font-size: 1.1rem;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	white-space: nowrap;
+}
+#masthead h1 > a, .masthead-name > a, #masthead h1 > a:hover, .masthead-name > a:hover { color: var(--ink); text-decoration: none; }
+#masthead nav { display: flex; align-items: stretch; gap: 0 1.75rem; font-size: var(--fs-md); }
+#masthead nav > a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 1.05rem 0;
+	color: var(--subtle);
+	letter-spacing: 0.005em;
+	white-space: nowrap;
+}
 #masthead nav > a .fa-icon { display: none; }
-#masthead nav > a:hover { color: var(--accent); text-decoration: none; }
-#masthead nav > a[aria-current="page"] {
-	color: var(--ink);
-	font-weight: 500;
-	text-decoration: underline;
-	text-decoration-color: var(--accent);
-	text-decoration-thickness: 1.5px;
-	text-underline-offset: 0.4em;
+#masthead nav > a::after {
+	content: "";
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	height: 2px;
+	background: var(--sep);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.2s ease;
 }
+#masthead nav > a:hover, #masthead nav > a:focus { color: var(--ink); text-decoration: none; }
+#masthead nav > a:hover::after { transform: scaleX(1); }
+#masthead nav > a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+#masthead nav > a[aria-current="page"]::after { transform: scaleX(1); background: var(--ink); }
+#masthead :focus-visible { outline-color: var(--ink); outline-offset: -2px; }
 .inner-page { margin-top: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
 
 /* ── Introduction ──
@@ -376,7 +439,7 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 .footer-icon { color: #c9ccd2; font-size: 1.2em; }
 .footer-icon:hover, .footer-icon:focus { color: #ffffff; text-decoration: none; }
 .footer-icon:focus-visible { outline-color: #e6e6e6; }
-.footer-copy { margin-top: var(--s2); font-size: var(--fs-sm); color: #b4b8bf; }
+.footer-copy { margin-top: var(--s2); font-size: var(--fs-sm); color: var(--night-text); }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
@@ -386,17 +449,28 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 	#intro .socials li:not(:last-child)::after { margin: 0 0.4rem; }
 	.intro-text { margin-top: var(--s4); }
 	.project-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-	#masthead nav { gap: 0.3rem 1.1rem; }
+	#masthead nav { gap: 0 1.4rem; }
 }
 @media (max-width: 600px) {
-	/* Five section links in rows of three, on every page. */
-	#masthead nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0.35rem 1.5rem; }
+	/* Phones: the name on one line, the five links spread across the next.
+	   Below about 350px the row scrolls sideways instead of wrapping. */
+	html { scroll-padding-top: 6rem; }
+	.masthead-inner { flex-direction: column; align-items: stretch; }
+	#masthead h1, .masthead-name { padding: 0.8rem 0 0; font-size: 1.05rem; }
+	#masthead nav { justify-content: space-between; gap: 0 0.75rem; overflow-x: auto; scrollbar-width: none; font-size: 0.88rem; }
+	#masthead nav::-webkit-scrollbar { display: none; }
+	#masthead nav > a { padding: 0.45rem 0 0.65rem; }
 	.cv-list--xp li { display: block; }
 	.cv-list--xp .cv-date { display: block; padding-top: 0; margin-bottom: 0.3rem; }
 	.cover { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
 	.cover-wrapper { gap: var(--s4); }
 }
 
+@media (max-width: 350px) {
+	#masthead nav { gap: 0 0.55rem; font-size: 0.82rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { transition: none !important; animation: none !important; }
+	#masthead.is-hidden { transform: none; }
 }
