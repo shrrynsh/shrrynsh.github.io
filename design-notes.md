@@ -1,3 +1,6 @@
+> **Superseded.** These are research notes from the October 2026 redesign and no longer match the site.
+> The current design guidelines are in [DESIGN.md](DESIGN.md).
+
 # Design notes — shrrynsh.github.io redesign
 
 Measured from the live HTML/CSS of the two reference sites on 2026-10-10

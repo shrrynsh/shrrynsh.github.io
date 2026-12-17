@@ -7,3 +7,4 @@ author:
   url: https://shrrynsh.github.io
 exclude:
   - design-notes.md
+  - DESIGN.md

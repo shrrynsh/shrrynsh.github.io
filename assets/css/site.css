@@ -24,7 +24,7 @@
 	--night: #1e1e24;
 
 	/* One type scale, used on every page. */
-	--fs-xs: 0.8rem;       /* captions, film notes */
+	--fs-xs: 0.8rem;       /* figure captions, table notes */
 	--fs-sm: 0.875rem;     /* authors, venues, dates, breadcrumbs, links under items */
 	--fs-md: 0.95rem;      /* subtitles, descriptions, navigation */
 	--fs-base: 1rem;       /* section intros, quotes */
@@ -268,7 +268,6 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
    Discussion. Uses the paper-note layout above and adds numbered figures
    (inline SVG drawn in the site's colours), one results table and a
    citation block. */
-.note-lede { margin-top: -0.15rem; font-size: var(--fs-base); line-height: 1.5; color: var(--muted); }
 .note-head .cover-authors { margin-top: 0.45rem; padding-top: 0; }
 .project-page > .note-section:first-child { margin-top: 0; }
 .project-page h4 { margin-top: var(--s3); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--title); }
@@ -343,68 +342,10 @@ a:hover, a:focus { color: var(--accent-deep); text-decoration: underline; text-d
 	color: var(--title);
 }
 
-/* ── Know Me: a short list ── */
-.know-panel { max-width: var(--measure); border-top: 1px solid var(--rule); }
-.know-row { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--rule); color: var(--text); }
-.know-row:hover, .know-row:focus { color: var(--text); text-decoration: none; }
-.know-title { display: block; font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
-.know-title .accent { color: var(--accent); }
-.know-row:hover .know-title { color: var(--accent); }
-.know-line { display: block; margin-top: 0.2rem; font-size: var(--fs-md); color: var(--muted); }
-.know-arrow { display: none; }
+/* ── Breadcrumb on detail pages ── */
 .breadcrumb { margin-bottom: var(--s2); font-size: var(--fs-sm); color: var(--muted); }
 .breadcrumb a { color: var(--muted); }
 .breadcrumb a:hover { color: var(--accent); }
-
-/* ── Cinema page ── */
-.visually-hidden {
-	position: absolute !important;
-	width: 1px; height: 1px;
-	overflow: hidden;
-	clip: rect(0 0 0 0);
-	white-space: nowrap;
-}
-.film-rating { color: #855900; letter-spacing: 0.05em; white-space: nowrap; }
-
-.film-stats { display: flex; flex-wrap: wrap; gap: var(--s1) 0; margin-top: -0.5rem; }
-.film-stats li { padding: 0 1rem; border-left: 1px solid var(--rule); font-size: var(--fs-sm); color: var(--muted); }
-.film-stats li:first-child { padding-left: 0; border-left: 0; }
-.film-stats b { color: var(--ink); font-weight: 600; }
-
-.poster {
-	width: 100%;
-	height: auto;
-	aspect-ratio: 2 / 3;
-	object-fit: cover;
-	border: 1px solid rgba(0, 0, 0, 0.06);
-	background: #e9ebef;
-}
-.film-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s3) var(--s2); }
-.film-link { display: block; color: var(--title); }
-.film-link:hover, .film-link:focus { color: var(--accent); text-decoration: none; }
-.film-title { display: block; margin-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; line-height: 1.25; }
-.film-meta { margin-top: 0.2rem; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
-.film-grid--recent { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--s2) 0.6rem; }
-.film--small .film-meta { margin-top: 0.4rem; text-align: center; }
-.film-date { color: var(--muted); }
-
-.quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) 2.5rem; }
-.quote-card { display: flex; align-items: center; gap: var(--s2); }
-.quote-card > a { flex: 0 0 auto; }
-.poster--mini { width: 4.25rem; }
-.quote-card blockquote { margin: 0; font-size: var(--fs-base); font-style: italic; line-height: 1.45; color: var(--title); }
-.quote-card figcaption { margin-top: 0.4rem; font-size: var(--fs-xs); color: var(--muted); }
-
-.theme-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.25rem 0.75rem; padding: var(--s3) 0; }
-.theme-row + .theme-row { border-top: 1px solid var(--rule); }
-.theme-row:first-child { padding-top: 0.25rem; }
-.theme-num { padding-top: 0.2rem; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
-.theme-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; color: var(--ink); }
-.theme-text { margin-top: 0.2rem; font-size: var(--fs-md); color: var(--muted); }
-.theme-posters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
-.theme-poster { display: block; flex: 0 0 auto; }
-.poster--theme { width: 3.6rem; }
-.film-credit { margin-top: var(--s3); font-size: var(--fs-xs); color: var(--muted); }
 
 /* ── CV-style lists: a date column inside the text edge ── */
 .cv-list { max-width: var(--measure); }
@@ -438,11 +379,6 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 .footer-copy { margin-top: var(--s2); font-size: var(--fs-sm); color: #b4b8bf; }
 
 /* ── Responsive ── */
-@media (max-width: 1100px) {
-	.film-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-	.film-grid--recent { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-	.quote-grid { grid-template-columns: minmax(0, 1fr); max-width: var(--measure); }
-}
 @media (max-width: 768px) {
 	:root { --fs-prose: 1.05rem; --fs-sub: 1.1rem; }
 	.figure { width: 100%; }
@@ -450,14 +386,10 @@ footer.page { margin-top: var(--section); padding: 2.25rem 0; background: var(--
 	#intro .socials li:not(:last-child)::after { margin: 0 0.4rem; }
 	.intro-text { margin-top: var(--s4); }
 	.project-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-	.film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) 0.75rem; }
-	.film-grid--recent { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem 0.5rem; }
-	.theme-row { grid-template-columns: 2rem minmax(0, 1fr); }
-	.poster--theme { width: 2.9rem; }
 	#masthead nav { gap: 0.3rem 1.1rem; }
 }
 @media (max-width: 600px) {
-	/* Six section links in two even rows of three, on every page. */
+	/* Five section links in rows of three, on every page. */
 	#masthead nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0.35rem 1.5rem; }
 	.cv-list--xp li { display: block; }
 	.cv-list--xp .cv-date { display: block; padding-top: 0; margin-bottom: 0.3rem; }
