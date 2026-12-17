@@ -417,7 +417,7 @@ the text on the right, stacked with the thumbnail on top on phones.
 
 - **Experience & Education** uses `ul.cv-list.cv-list--xp`. Each row is a `.cv-date` and a `.cv-entry`
   holding a logo (`.cv-logo`, `alt=""`), `.cv-role`, `.cv-org` and an optional `.cv-description`.
-- **Latest Updates** uses `ul.cv-list`: a year, then one sentence. Paper titles in it are `<i>` inside the
+- **Latest Updates** uses `ul.cv-list`: a short month and year (`Dec 2026`), then one sentence, newest first. Paper titles in it are `<i>` inside the
   link.
 - Dates sit in their own column inside the text edge, never in the margin.
 

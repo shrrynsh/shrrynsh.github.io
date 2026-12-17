@@ -406,7 +406,7 @@ html { scroll-padding-top: 4.5rem; } /* anchors land below the bar */
 .cv-list { max-width: var(--measure); }
 .cv-list li {
 	display: grid;
-	grid-template-columns: 3.25rem minmax(0, 1fr);
+	grid-template-columns: 4.75rem minmax(0, 1fr);
 	column-gap: var(--s2);
 	align-items: baseline;
 	padding: 0.45rem 0;
